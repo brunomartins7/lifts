@@ -2082,7 +2082,11 @@ function storageHealth(){
      every render. The full report parses the stored payload and lives in Data. */
   if(!state.settings.gistToken || !state.settings.gistId){
     const n=(state.sessions||[]).length;
-    if(n) return{level:'warn',title:'No off-device copy',msg:`This device holds the only copy of your ${n} logged session${n===1?'':'s'}. Nothing has been lost, but a wipe, a lost phone or a cleared Safari would take all of it. Cloud sync in Data is the fix.`};
+    /* "No off-device copy" is a sentence about storage architecture, not about him. He has to
+       work out that it is his training it is talking about and that he is meant to do something.
+       Say whose data, where it is, what loses it, and the one tap that ends it. Named for the
+       screen it is read on: inside the wrapper there is no Safari to clear. */
+    if(n) return{level:'warn',title:'Only on this phone',msg:`Your ${n} logged session${n===1?'':'s'} ${n===1?'exists':'exist'} here and nowhere else. ${proto.startsWith('http')?'Clear this browser':'Delete this app'}, lose the phone or wipe it, and ${n===1?'it is':'they are'} gone for good. Open Data and turn on Cloud sync — it takes a minute, once.`};
   }
   /* The advice has to match where it is being read. Inside the iOS wrapper
      there is no home screen to add anything to, and telling him to do it there

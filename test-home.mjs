@@ -76,3 +76,12 @@ assert.ok(/esc\(aimLabel\(ex\)\)/.test(src) && /esc\(jumpLabel\(ex\)\)/.test(src
   'the home preview shows the range and what ends it');
 
 console.log('test-home: all assertions passed');
+
+/* Three cards stacked above the fold, and the last one read "Today · Day C — Shoulders and
+   top-ups" immediately above a button reading "Start Day C · Shoulders and top-ups". A card
+   that repeats the control beneath it is noise that costs a screen of ledger. The class is a
+   second surface restating what the start bar already says, so the test bans the phrasing. */
+assert(!/Today · Day \$\{/.test(src), 'the home banner must not repeat the start bar\'s day line');
+assert(!/Session in progress · Day/.test(src), 'resuming is named on the start bar, not in a card too');
+assert(/if\(_m\)todayBanner=/.test(src), 'the today card appears only when it has a move to name');
+console.log('ok  the banner stack does not repeat the start bar');

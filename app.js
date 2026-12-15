@@ -2267,10 +2267,14 @@ function renderStartBar(){
 function renderHome(){
   const p=computeProfile(),b=bestProfile(),sum=trainingSummary(),next=planDay(state.session?state.session.dayIndex:state.currentDayIndex),rot=rotationState();
   const deload=deloadAdvice();
+  /* Was three cards above the fold, and the third one said "Today · Day C — Shoulders and
+     top-ups" directly above a button reading "Start Day C · Shoulders and top-ups". A card
+     that repeats the control beneath it is noise, and it pushed the ledger off the screen.
+     What is left is the one line the button cannot say: which single set moves the score most.
+     Resuming, and the first-ever session, are both already named on the button. */
   let todayBanner='';
-  if(state.session){todayBanner=`<button class="today-cta" data-action="workout"><strong>Session in progress · Day ${planDay(state.session.dayIndex).id}</strong><div>Tap to resume logging your sets.</div></button>`;}
-  else if(!state.sessions.length){todayBanner=`<div class="today-cta"><strong>Open your ledger</strong><div>Log Day ${next.id} · ${esc(next.name)} to set the baseline every score is measured against.</div></div>`;}
-  else{const _m=state.sessions.length>=2?whatIf()[0]:null;todayBanner=`<button class="today-cta" data-action="start" data-day="${state.currentDayIndex}"><strong>Today · Day ${next.id} — ${esc(next.name)}</strong><div>${_m?`Highest-leverage move: ${esc(_m.ex.name)} → ${esc(fmtEntry(_m.t))} for +${_m.delta} OVR.`:'Beat your targets to move the score.'}</div></button>`;}
+  const _m=(!state.session&&state.sessions.length>=2)?whatIf()[0]:null;
+  if(_m)todayBanner=`<button class="today-cta" data-action="start" data-day="${state.currentDayIndex}"><strong>Highest-leverage move</strong><div>${esc(_m.ex.name)} → ${esc(fmtEntry(_m.t))} for +${_m.delta} OVR.</div></button>`;
   const fresh=!state.sessions.length&&!state.session;
   return `<div class="shell has-start"><div id="toast-slot">${renderToast()}</div>${renderHead('home')}${renderRecoveryBanner()}${renderHealthBanner()}${fresh?'':renderChainNote()}${todayBanner}
   <div class="home-grid"><div class="hg-main">
