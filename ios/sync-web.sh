@@ -14,6 +14,10 @@ done
 # brunianlifts://app/parity.html by editing the address in WebAppViewController,
 # or just open ios/parity.html in Safari to compare the two environments.
 cp "$here/parity.html" "$dest/parity.html"
+# Probe pages for the two native bridges. Same reason: the contract has to be
+# exercised over brunianlifts://, not over a localhost server that supplies for
+# free what the real transport must be made to do.
+cp "$here/ncheck.html" "$dest/ncheck.html"
 
 # Demo videos, if there are any. These live outside the repo's tracked files on
 # purpose — this repo is public and Pages serves it to anyone, so a video here

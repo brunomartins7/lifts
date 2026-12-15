@@ -1,0 +1,102 @@
+/* Runnable check for the consistency chain and the rest-length fix:
+     node test-chain.mjs
+   Two classes are pinned here. One: a counter that treats a programmed rest
+   day as a failure (the old "Missed 13" and the red dots) — nothing may count
+   untrained days again. Two: two sources for one value — the rest length lives
+   in the template AND in the program already saved on the phone, so a change
+   to one without the other silently does nothing. */
+import { readFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
+
+const src = readFileSync(new URL('./app.js', import.meta.url), 'utf8');
+const slice = (a, b) => {
+  const i = src.indexOf(a); assert.ok(i > -1, `missing "${a}"`);
+  const j = src.indexOf(b, i); assert.ok(j > -1, `missing "${b}" after "${a}"`);
+  return src.slice(i, j);
+};
+
+/* ---------------- the chain ---------------- */
+const ctx = {};
+new Function('ctx', [
+  "let TODAY='2026-12-15';",
+  "function today(){return TODAY}",
+  'function localDateKey(d){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0"),dd=String(d.getDate()).padStart(2,"0");return `${y}-${m}-${dd}`}',
+  slice('function addDays(key,n){', '\nfunction dayName'),
+  'let SESSIONS=[];',
+  'function sortedSessions(){return SESSIONS.slice().sort((a,b)=>(a.timestamp||0)-(b.timestamp||0))}',
+  'function weeklyWindow(){return SESSIONS.filter(s=>Date.parse(s.date)>=Date.parse(TODAY)-7*86400000)}',
+  slice('const CHAIN_GAP = 4;', '/* NEW: week streak'),
+  'Object.assign(ctx,{chainInfo,CHAIN_GAP,WEEK_TARGET,set:(d,ds)=>{TODAY=d;SESSIONS=ds.map(x=>({date:x,timestamp:Date.parse(x)}))}});'
+].join('\n'))(ctx);
+const { chainInfo, CHAIN_GAP, WEEK_TARGET, set } = ctx;
+
+// nothing logged: no chain, no shame
+set('2026-12-15', []);
+assert.deepEqual(chainInfo().count, 0);
+assert.equal(chainInfo().best, 0);
+
+// rest days inside the tolerance never break it — Mon, Wed, Fri, Mon is a chain of 4
+set('2026-12-15', ['2026-12-07','2026-12-09','2026-12-11','2026-12-14']);
+assert.equal(chainInfo().count, 4, 'rest days do not break the chain');
+assert.equal(chainInfo().alive, true);
+
+// the deadline is the last session plus the gap, and it is the same number the line shows
+let c = chainInfo();
+assert.equal(c.deadline, '2026-12-18');
+assert.equal(c.daysLeft, 3);
+
+// trained today: the full grace period is back
+set('2026-12-15', ['2026-12-14','2026-12-15']);
+assert.equal(chainInfo().daysLeft, CHAIN_GAP);
+
+// one day past the gap and it is gone, but the record survives
+set('2026-12-15', ['2026-12-01','2026-12-03','2026-12-05','2026-12-10']);
+c = chainInfo();
+assert.equal(c.count, 0, 'five days since the last session breaks the chain');
+assert.equal(c.alive, false);
+assert.equal(c.best, 3, 'the best run is kept to beat');
+assert.equal(c.daysLeft, null);
+
+// a break mid-history restarts the count rather than ending it forever
+set('2026-12-15', ['2026-11-01','2026-11-20','2026-11-22','2026-11-24','2026-12-12','2026-12-14']);
+c = chainInfo();
+assert.equal(c.count, 2, 'the live run is counted, not the whole history');
+assert.equal(c.best, 3, "Nov 20, 22 and 24 is the longest run: three links");
+assert.equal(c.breaks.length, 2, 'both breaks are known, so the tracker can mark them');
+
+// two sessions on one day are one link, not two
+set('2026-12-15', ['2026-12-14','2026-12-14','2026-12-15']);
+assert.equal(chainInfo().count, 2, 'a day is a link; logging twice is not a longer chain');
+
+// the weekly target is read from one place
+assert.equal(WEEK_TARGET, 3);
+assert.ok(/counts\[w\]\|\|0\)>=WEEK_TARGET/.test(src), 'weekStreak must read WEEK_TARGET, not its own 3');
+assert.ok(/\$\{c\.week\}\/\$\{WEEK_TARGET\}/.test(src), 'the screen must read WEEK_TARGET, not its own 3');
+
+/* ------- no counter may call a rest day a failure ------- */
+assert.ok(!/Missed \$\{s\.missed\}/.test(src), 'the "Missed N" counter is gone');
+assert.ok(!/Missed days/.test(src), 'the "Missed days" metric is gone');
+assert.ok(!/const cls=done\?'done':\(i>0\?'missed':'today'\)/.test(src),
+  'untrained days must not be painted as misses');
+
+/* ---------------- rest lengths ---------------- */
+assert.equal((src.match(/"rest": 90/g) || []).length, 0, 'no 90s rest is left in the template');
+assert.ok((src.match(/"rest": 60/g) || []).length >= 6, 'the six isolation slots rest 60s');
+assert.ok(/"rest": 150/.test(src) && /"rest": 120/.test(src), 'presses and rows keep their longer rests');
+
+// the saved program is reached too, not only the template
+const restFix = slice('function applyRestFix(st){', '\nfunction applyClipFix');
+for (const target of ['st.program', 'st.exerciseIndex', 'exerciseSwaps', 'extras'])
+  assert.ok(restFix.includes(target), `applyRestFix must reach ${target}`);
+assert.ok(src.indexOf('applyRestFix(n);') > src.indexOf('relinkLegacyIds(n);'),
+  'applyRestFix must run inside migrate(), after ids are relinked');
+
+// and it is idempotent: run it twice, nothing moves
+const fixCtx = {};
+new Function('ctx', [slice('const OLD_REST = 90', '\nfunction applyClipFix'), 'ctx.applyRestFix=applyRestFix;'].join('\n'))(fixCtx);
+const st = { program:[{groups:[{exercises:[{rest:90},{rest:150},{rest:60}]}]}], exerciseIndex:{a:{rest:90}} };
+fixCtx.applyRestFix(st); fixCtx.applyRestFix(st);
+assert.deepEqual(st.program[0].groups[0].exercises.map(e => e.rest), [60, 150, 60]);
+assert.equal(st.exerciseIndex.a.rest, 60);
+
+console.log('test-chain: all assertions passed');

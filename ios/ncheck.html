@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Notify check</title>
+<style>body{font:13px -apple-system;background:#0b0d12;color:#e9edf5;padding:60px 16px 16px}pre{white-space:pre-wrap}</style>
+</head><body><h3>Notification bridge check</h3><pre id="out">running…</pre>
+<script>
+/* Drives the real bridge over the real scheme. A browser cannot run this —
+   there is no window.webkit.messageHandlers outside the wrapper — which is the
+   point: a stand-in proves nothing about what the app does. */
+const lines=[],say=s=>{lines.push(s);document.getElementById('out').textContent=lines.join('\n')};
+const fails=[];const want=(c,m)=>{if(!c)fails.push(m)};
+(async()=>{
+  const h=window.webkit?.messageHandlers?.notify;
+  if(!h){say('FAIL no notify handler');return}
+  const call=(b)=>h.postMessage(b);
+  say('bridge present');
+  try{
+    say('silent read: '+JSON.stringify(await call({op:'permission',ask:false})));
+
+    // 1. unauthorised must be refused, not quietly dropped
+    let refused='';
+    try{ await call({op:'schedule',id:'probe-0',seconds:5,title:'x'}); }catch(e){ refused=e.message }
+    say('unauthorised schedule: '+(refused||'ACCEPTED (wrong)'));
+    want(/not authorised/.test(refused),'an unauthorised schedule must be refused');
+
+    // 2. provisional authorisation, debug only, so delivery can be checked here
+    const p=await call({op:'permission',provisional:true});
+    say('provisional: '+JSON.stringify(p));
+    want(p.granted,'provisional authorisation should be granted without a prompt');
+
+    // 3. armed for real, confirmed against the system's own pending list
+    say('schedule: '+JSON.stringify(await call({op:'schedule',id:'probe-1',seconds:3,title:'Rest done',body:'Next set.'})));
+    const pend=await call({op:'pending'});
+    say('pending: '+JSON.stringify(pend));
+    want((pend.ids||[]).includes('probe-1'),'the system should hold the request');
+
+    // 4. cancel really removes it
+    await call({op:'schedule',id:'probe-2',seconds:90,title:'Still training?'});
+    await call({op:'cancel',ids:['probe-2']});
+    const after=await call({op:'pending'});
+    want(!(after.ids||[]).includes('probe-2'),'cancel should remove the request');
+    say('after cancel: '+JSON.stringify(after));
+
+    // 5. and it is actually delivered by the system, four seconds later
+    say('waiting for delivery…');
+    await new Promise(r=>setTimeout(r,4500));
+    const d=await call({op:'delivered'});
+    say('delivered: '+JSON.stringify(d));
+    want((d.ids||[]).includes('probe-1'),'the reminder should be delivered by the system');
+
+    // 6. bad input is rejected rather than half-accepted
+    let bad=''; try{ await call({op:'schedule',id:'x'}) }catch(e){ bad=e.message }
+    say('bad input: '+bad);
+    want(/needs id and title/.test(bad),'a reminder with no title must be refused');
+
+    say(fails.length?('RESULT FAIL\n- '+fails.join('\n- ')):'RESULT PASS');
+  }catch(e){ say('RESULT FAIL threw: '+e.message) }
+})();
+</script></body></html>

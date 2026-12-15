@@ -101,7 +101,7 @@ Object.assign(COACHING, {"barbell-bench-press":{"setup":["Lie eyes under bar, fe
 Object.assign(ALTERNATIVES, {"barbell-bench-press": ["dumbbell-bench-press", "cable-seated-chest-press", "dumbbell-incline-bench-press"], "dumbbell-bench-press": ["barbell-bench-press", "cable-seated-chest-press", "dumbbell-fly"], "lever-chest-press": ["barbell-bench-press", "dumbbell-bench-press"], "sled-hack-squat": ["sled-45-leg-press", "barbell-back-squat"], "sled-45-leg-press": ["sled-hack-squat", "barbell-back-squat"], "barbell-back-squat": ["sled-hack-squat", "sled-45-leg-press", "lever-leg-extension"], "cable-pulldown": ["lever-front-pulldown", "cable-lateral-pulldown-with-v-bar", "pull-up-neutral-grip"], "cable-lateral-pulldown-with-v-bar": ["cable-underhand-pulldown", "lever-front-pulldown", "cable-pulldown"], "lever-front-pulldown": ["cable-underhand-pulldown", "cable-lateral-pulldown-with-v-bar", "cable-pulldown"], "cable-one-arm-lateral-raise": ["dumbbell-lateral-raise", "cable-lateral-raise", "dumbbell-upright-row"], "cable-lateral-raise": ["cable-one-arm-lateral-raise", "dumbbell-lateral-raise"], "dumbbell-lateral-raise": ["cable-one-arm-lateral-raise", "cable-lateral-raise", "dumbbell-upright-row"], "cable-pushdown-with-rope-attachment": ["cable-triceps-pushdown-v-bar", "cable-one-arm-tricep-pushdown", "cable-overhead-triceps-extension-rope-attachment"], "cable-triceps-pushdown-v-bar": ["cable-pushdown-with-rope-attachment", "cable-one-arm-tricep-pushdown", "lever-triceps-extension"], "cable-one-arm-tricep-pushdown": ["cable-triceps-pushdown-v-bar", "cable-pushdown-with-rope-attachment", "dumbbell-lying-triceps-extension"], "lever-seated-calf-raise": ["sled-calf-press", "dumbbell-standing-calf-raise"], "sled-calf-press": ["lever-seated-calf-raise", "dumbbell-standing-calf-raise", "barbell-standing-calf-raise"], "dumbbell-standing-calf-raise": ["lever-seated-calf-raise", "sled-calf-press", "barbell-standing-calf-raise"], "barbell-romanian-deadlift": ["dumbbell-romanian-deadlift", "dumbbell-stiff-leg-deadlift", "barbell-good-morning"], "dumbbell-romanian-deadlift": ["barbell-romanian-deadlift", "dumbbell-stiff-leg-deadlift", "barbell-good-morning"], "dumbbell-stiff-leg-deadlift": ["barbell-romanian-deadlift", "dumbbell-romanian-deadlift"], "dumbbell-incline-row": ["cable-seated-row", "dumbbell-one-arm-bent-over-row", "cable-straight-arm-pulldown"], "cable-seated-row": ["cable-seated-wide-grip-row", "barbell-bent-over-row", "dumbbell-incline-row"], "lever-seated-row": ["cable-seated-row", "cable-rope-seated-row", "dumbbell-incline-row"], "dumbbell-incline-bench-press": ["barbell-incline-bench-press", "barbell-bench-press", "dumbbell-incline-fly"], "barbell-incline-bench-press": ["dumbbell-incline-bench-press", "barbell-bench-press", "dumbbell-incline-fly"], "lever-incline-chest-press": ["barbell-incline-bench-press", "dumbbell-incline-bench-press"], "cable-curl": ["dumbbell-standing-biceps-curl", "barbell-curl", "dumbbell-incline-curl"], "dumbbell-standing-biceps-curl": ["dumbbell-cross-body-hammer-curl", "dumbbell-hammer-curl", "barbell-curl"], "ez-barbell-curl": ["dumbbell-preacher-curl", "barbell-preacher-curl", "dumbbell-standing-biceps-curl"], "lever-seated-reverse-fly": ["cable-cross-over-revers-fly", "dumbbell-reverse-fly"], "cable-cross-over-revers-fly": ["cable-standing-rear-delt-row-with-rope", "dumbbell-rear-lateral-raise", "dumbbell-reverse-fly"], "dumbbell-reverse-fly": ["dumbbell-rear-lateral-raise", "cable-cross-over-revers-fly", "cable-standing-rear-delt-row-with-rope"], "cable-kneeling-crunch": ["cable-seated-crunch", "crunch-floor", "weighted-crunch"], "weighted-crunch": ["cable-kneeling-crunch", "lever-seated-crunch"], "lever-seated-crunch": ["cable-kneeling-crunch", "weighted-crunch", "cable-seated-crunch"], "barbell-glute-bridge": ["cable-pull-through", "barbell-sumo-deadlift"], "cable-pull-through": ["barbell-glute-bridge", "barbell-sumo-deadlift"], "barbell-sumo-deadlift": ["barbell-glute-bridge", "cable-pull-through"], "dumbbell-seated-shoulder-press": ["barbell-seated-overhead-press", "dumbbell-standing-overhead-press", "barbell-standing-close-grip-military-press"], "lever-shoulder-press": ["barbell-seated-overhead-press", "dumbbell-seated-shoulder-press"], "barbell-seated-overhead-press": ["dumbbell-seated-shoulder-press", "dumbbell-standing-overhead-press", "lever-shoulder-press"], "cable-overhead-triceps-extension-rope-attachment": ["dumbbell-standing-triceps-extension", "dumbbell-seated-triceps-extension", "cable-pushdown-with-rope-attachment"], "dumbbell-seated-triceps-extension": ["cable-overhead-triceps-extension-rope-attachment", "dumbbell-standing-triceps-extension", "cable-pushdown-with-rope-attachment"], "lever-triceps-extension": ["cable-pushdown-with-rope-attachment", "cable-triceps-pushdown-v-bar", "cable-overhead-triceps-extension-rope-attachment"], "dumbbell-incline-curl": ["dumbbell-concentration-curl", "cable-one-arm-curl", "cable-curl"], "cable-one-arm-curl": ["dumbbell-incline-curl", "dumbbell-concentration-curl", "cable-curl"], "lever-bicep-curl": ["dumbbell-incline-curl", "cable-one-arm-curl"], "dumbbell-seated-palms-up-wrist-curl": ["dumbbell-over-bench-wrist-curl", "dumbbell-reverse-wrist-curl", "barbell-wrist-curl"], "barbell-wrist-curl": ["dumbbell-seated-palms-up-wrist-curl", "cable-wrist-curl"], "cable-wrist-curl": ["dumbbell-seated-palms-up-wrist-curl", "barbell-wrist-curl"], "cable-standing-fly": ["dumbbell-bench-press", "dumbbell-fly", "cable-upper-chest-crossovers"], "cable-upper-chest-crossovers": ["cable-standing-fly", "dumbbell-fly", "lever-seated-fly"], "lever-seated-fly": ["cable-standing-fly", "cable-upper-chest-crossovers"], "barbell-reverse-curl": ["dumbbell-standing-reverse-curl", "cable-reverse-curl"], "dumbbell-standing-reverse-curl": ["cable-reverse-curl", "barbell-reverse-curl", "dumbbell-hammer-curl"], "cable-reverse-curl": ["dumbbell-standing-reverse-curl", "barbell-reverse-curl"], "pull-up": ["cable-straight-arm-pulldown", "dumbbell-pullover", "cable-pulldown"], "dumbbell-standing-triceps-extension": ["cable-overhead-triceps-extension-rope-attachment", "dumbbell-seated-triceps-extension", "ez-bar-standing-french-press"], "ez-bar-standing-french-press": ["barbell-lying-triceps-extension-skull-crusher", "dumbbell-lying-triceps-extension", "dumbbell-standing-triceps-extension"], "barbell-standing-calf-raise": ["sled-calf-press", "dumbbell-standing-calf-raise"], "barbell-good-morning": ["barbell-romanian-deadlift", "dumbbell-romanian-deadlift"], "lever-seated-leg-curl": ["lever-lying-leg-curl", "lever-kneeling-leg-curl"], "lever-lying-leg-curl": ["lever-seated-leg-curl", "lever-kneeling-leg-curl"], "lever-kneeling-leg-curl": ["lever-seated-leg-curl", "lever-lying-leg-curl"], "cable-seated-crunch": ["cable-kneeling-crunch", "crunch-floor", "lever-seated-crunch"], "lever-leg-extension": ["barbell-back-squat", "barbell-front-squat"], "barbell-front-squat": ["lever-leg-extension", "barbell-back-squat"], "cable-underhand-pulldown": ["cable-lateral-pulldown-with-v-bar", "lever-front-pulldown", "pull-up-neutral-grip"], "chin-up": ["dumbbell-one-arm-bent-over-row", "dumbbell-incline-row", "cable-lateral-pulldown-with-v-bar"], "cable-rope-seated-row": ["cable-seated-row", "dumbbell-one-arm-bent-over-row", "barbell-bent-over-row"], "lever-t-bar-row": ["cable-seated-wide-grip-row", "dumbbell-incline-row", "cable-seated-row"], "barbell-curl": ["dumbbell-standing-biceps-curl", "cable-curl", "dumbbell-incline-curl"], "dumbbell-biceps-curl": ["ez-barbell-curl", "barbell-curl"], "hanging-leg-raise": ["hanging-straight-leg-raise", "captains-chair-straight-leg-raise"], "hanging-straight-leg-raise": ["hanging-leg-raise", "captains-chair-straight-leg-raise"], "captains-chair-straight-leg-raise": ["hanging-leg-raise", "hanging-straight-leg-raise"], "pull-up-neutral-grip": ["cable-lateral-pulldown-with-v-bar", "cable-underhand-pulldown", "cable-pulldown"], "crunch-floor": ["cable-kneeling-crunch", "cable-seated-crunch"], "cable-hammer-curl-with-rope": ["dumbbell-cross-body-hammer-curl", "dumbbell-hammer-curl", "dumbbell-incline-curl"], "dumbbell-hammer-curl": ["dumbbell-cross-body-hammer-curl", "dumbbell-standing-biceps-curl", "cable-hammer-curl-with-rope"], "dumbbell-reverse-wrist-curl": ["dumbbell-over-bench-wrist-curl", "dumbbell-seated-palms-up-wrist-curl", "barbell-reverse-wrist-curl"], "cable-reverse-wrist-curl": ["dumbbell-reverse-wrist-curl", "barbell-reverse-wrist-curl"], "barbell-reverse-wrist-curl": ["dumbbell-reverse-wrist-curl", "cable-reverse-wrist-curl"], "cable-seated-wide-grip-row": ["cable-seated-row", "barbell-bent-over-row", "dumbbell-incline-row"], "lever-high-row": ["cable-seated-wide-grip-row", "dumbbell-incline-row"], "lever-preacher-curl": ["dumbbell-incline-curl", "barbell-curl"], "dumbbell-one-arm-bent-over-row": ["dumbbell-incline-row", "cable-seated-row", "barbell-bent-over-row"], "barbell-standing-close-grip-military-press": ["dumbbell-seated-shoulder-press", "dumbbell-standing-overhead-press"], "dumbbell-standing-overhead-press": ["dumbbell-seated-shoulder-press", "barbell-seated-overhead-press", "barbell-standing-close-grip-military-press"], "dumbbell-upright-row": ["dumbbell-lateral-raise", "cable-one-arm-lateral-raise", "barbell-upright-row"], "dumbbell-lying-triceps-extension": ["barbell-lying-triceps-extension-skull-crusher", "ez-bar-standing-french-press", "cable-kickback"], "cable-standing-rear-delt-row-with-rope": ["cable-cross-over-revers-fly", "dumbbell-rear-lateral-raise", "dumbbell-reverse-fly"], "dumbbell-rear-lateral-raise": ["cable-standing-rear-delt-row-with-rope", "cable-cross-over-revers-fly", "dumbbell-reverse-fly"], "dumbbell-cross-body-hammer-curl": ["dumbbell-hammer-curl", "dumbbell-standing-biceps-curl", "cable-hammer-curl-with-rope"], "cable-seated-chest-press": ["dumbbell-bench-press", "barbell-bench-press", "push-up"], "barbell-bent-over-row": ["cable-seated-row", "cable-seated-wide-grip-row", "dumbbell-one-arm-bent-over-row"], "dumbbell-incline-fly": ["dumbbell-incline-bench-press", "barbell-incline-bench-press"], "dumbbell-concentration-curl": ["dumbbell-incline-curl", "cable-one-arm-curl", "dumbbell-preacher-curl"], "dumbbell-preacher-curl": ["barbell-preacher-curl", "ez-barbell-curl", "dumbbell-concentration-curl"], "dumbbell-fly": ["dumbbell-bench-press", "cable-standing-fly", "cable-upper-chest-crossovers"], "barbell-lying-triceps-extension-skull-crusher": ["ez-bar-standing-french-press", "dumbbell-lying-triceps-extension", "cable-kickback"], "diamond-push-up": ["dumbbell-lying-triceps-extension", "barbell-lying-triceps-extension-skull-crusher"], "barbell-upright-row": ["dumbbell-upright-row", "dumbbell-front-raise"], "dumbbell-front-raise": ["dumbbell-upright-row", "barbell-upright-row"], "barbell-pendlay-row": ["dumbbell-incline-row", "cable-seated-wide-grip-row", "barbell-bent-over-row"], "barbell-preacher-curl": ["dumbbell-preacher-curl", "ez-barbell-curl"], "push-up": ["barbell-bench-press", "cable-seated-chest-press"], "cable-kickback": ["barbell-lying-triceps-extension-skull-crusher", "dumbbell-lying-triceps-extension"], "cable-straight-arm-pulldown": ["dumbbell-pullover", "pull-up", "dumbbell-incline-row"], "dumbbell-pullover": ["cable-straight-arm-pulldown", "pull-up", "dumbbell-incline-row"], "dumbbell-over-bench-wrist-curl": ["dumbbell-seated-palms-up-wrist-curl", "dumbbell-reverse-wrist-curl"]});
 /* The two programmes, as slot lists. Each slot names three interchangeable
    options; the first is the default pick. Applied by tap, never silently. */
-const PRESETS = {"upper": {"name": "Upper body", "days": [{"id": "A", "name": "Chest and triceps", "focus": "Your old Day A: two presses, lateral delts, two triceps — with a pull added", "groups": [{"id": "A1", "name": "Press and pull", "rule": "Straight sets. Finish all sets of one exercise, then move on.", "slots": [{"options": ["barbell-bench-press", "dumbbell-bench-press", "cable-seated-chest-press"], "sets": 3, "min": 6, "max": 10, "rir": 2, "rest": 150, "note": "Heaviest press of the week, first while you are fresh."}, {"options": ["cable-straight-arm-pulldown", "dumbbell-pullover", "pull-up"], "sets": 3, "min": 10, "max": 15, "rir": 2, "rest": 90, "note": "Took the rear delt fly's place. The one overhead pull you can train without a bar, and it stops the day being nothing but pressing."}]}, {"id": "A2", "name": "Incline and delts", "rule": "Straight sets. Finish all sets of one exercise, then move on.", "slots": [{"options": ["dumbbell-incline-bench-press", "barbell-incline-bench-press", "barbell-bench-press"], "sets": 3, "min": 8, "max": 12, "rir": 2, "rest": 150, "note": "Upper chest."}, {"options": ["dumbbell-lateral-raise", "cable-one-arm-lateral-raise", "cable-lateral-raise"], "sets": 3, "min": 12, "max": 20, "rir": 2, "rest": 75, "note": "The only raise today, so it gets a fresh shoulder."}]}, {"id": "A3", "name": "Triceps", "rule": "Straight sets. Finish all sets of one exercise, then move on.", "slots": [{"options": ["dumbbell-standing-triceps-extension", "dumbbell-seated-triceps-extension", "cable-overhead-triceps-extension-rope-attachment"], "sets": 3, "min": 10, "max": 15, "rir": 2, "rest": 90, "note": "Dumbbells rather than the cable, as you asked. Overhead is what loads the long head."}, {"options": ["cable-pushdown-with-rope-attachment", "cable-one-arm-tricep-pushdown", "dumbbell-lying-triceps-extension"], "sets": 3, "min": 10, "max": 15, "rir": 2, "rest": 90, "note": "Rope instead of the V-bar. This is the only thing in the week that loads the lateral head."}]}]}, {"id": "B", "name": "Back and biceps", "focus": "Your old Day B: two rows, lateral delts, arms — with a press so it is not four pulls", "groups": [{"id": "B1", "name": "Row and press", "rule": "Straight sets. Finish all sets of one exercise, then move on.", "slots": [{"options": ["dumbbell-one-arm-bent-over-row", "barbell-bent-over-row", "cable-seated-row"], "sets": 3, "min": 8, "max": 12, "rir": 2, "rest": 120, "note": "Lats, one side at a time."}, {"options": ["dumbbell-bench-press", "barbell-bench-press", "cable-seated-chest-press"], "sets": 3, "min": 8, "max": 12, "rir": 2, "rest": 150, "note": "Moved here off Day C. It keeps the two rows apart and gives the week a third press."}]}, {"id": "B2", "name": "Row and delts", "rule": "Straight sets. Finish all sets of one exercise, then move on.", "slots": [{"options": ["dumbbell-incline-row", "cable-rope-seated-row", "cable-seated-wide-grip-row"], "sets": 3, "min": 10, "max": 12, "rir": 2, "rest": 120, "note": "Chest supported, so your back works and your hips cannot cheat."}, {"options": ["cable-one-arm-lateral-raise", "dumbbell-lateral-raise", "cable-lateral-raise"], "sets": 3, "min": 12, "max": 20, "rir": 2, "rest": 75, "note": "One arm at a time, and the only raise today."}]}, {"id": "B3", "name": "Arms", "rule": "Straight sets. Finish all sets of one exercise, then move on.", "slots": [{"options": ["dumbbell-standing-reverse-curl", "cable-reverse-curl", "barbell-reverse-curl"], "sets": 3, "min": 12, "max": 20, "rir": 2, "rest": 60, "note": "Dumbbells, not the bar. The only wrist extensor work in the week."}, {"options": ["dumbbell-cross-body-hammer-curl", "dumbbell-hammer-curl", "dumbbell-standing-biceps-curl"], "sets": 3, "min": 10, "max": 15, "rir": 2, "rest": 90, "note": "The only curl today."}]}]}, {"id": "C", "name": "Shoulders and top-ups", "focus": "Your old Day C: shoulder press, a row, skull crushers, a curl — and an easier forearm finisher", "groups": [{"id": "C1", "name": "Press and row", "rule": "Straight sets. Finish all sets of one exercise, then move on.", "slots": [{"options": ["dumbbell-seated-shoulder-press", "barbell-seated-overhead-press", "dumbbell-standing-overhead-press"], "sets": 3, "min": 8, "max": 12, "rir": 2, "rest": 150, "note": "Front delts."}, {"options": ["cable-seated-row", "cable-seated-wide-grip-row", "barbell-bent-over-row"], "sets": 3, "min": 8, "max": 12, "rir": 2, "rest": 120, "note": "Back thickness."}]}, {"id": "C2", "name": "Rear delts and triceps", "rule": "Straight sets. Finish all sets of one exercise, then move on.", "slots": [{"options": ["cable-standing-rear-delt-row-with-rope", "cable-cross-over-revers-fly", "dumbbell-rear-lateral-raise"], "sets": 3, "min": 12, "max": 20, "rir": 2, "rest": 75, "note": "Face pulls, moved here off Day B so they are not done on the same day as a lateral raise."}, {"options": ["barbell-lying-triceps-extension-skull-crusher", "ez-bar-standing-french-press", "dumbbell-lying-triceps-extension"], "sets": 3, "min": 10, "max": 15, "rir": 2, "rest": 90, "note": "Skull crushers, kept where you had them."}]}, {"id": "C3", "name": "Arms and forearms", "rule": "Straight sets. Finish all sets of one exercise, then move on.", "slots": [{"options": ["dumbbell-incline-curl", "dumbbell-standing-biceps-curl", "cable-curl"], "sets": 3, "min": 10, "max": 15, "rir": 2, "rest": 90, "note": "Incline, which is the long head of the biceps."}, {"options": ["dumbbell-over-bench-wrist-curl", "dumbbell-seated-palms-up-wrist-curl", "dumbbell-reverse-wrist-curl"], "sets": 3, "min": 12, "max": 20, "rir": 2, "rest": 60, "note": "The easier forearm movement that replaced the barbell reverse curl. One arm over a bench."}]}]}]}};
+const PRESETS = {"upper": {"name": "Upper body", "days": [{"id": "A", "name": "Chest and triceps", "focus": "Your old Day A: two presses, lateral delts, two triceps — with a pull added", "groups": [{"id": "A1", "name": "Press and pull", "rule": "Straight sets. Finish all sets of one exercise, then move on.", "slots": [{"options": ["barbell-bench-press", "dumbbell-bench-press", "cable-seated-chest-press"], "sets": 3, "min": 6, "max": 10, "rir": 2, "rest": 150, "note": "Heaviest press of the week, first while you are fresh."}, {"options": ["cable-straight-arm-pulldown", "dumbbell-pullover", "pull-up"], "sets": 3, "min": 10, "max": 15, "rir": 2, "rest": 60, "note": "Took the rear delt fly's place. The one overhead pull you can train without a bar, and it stops the day being nothing but pressing."}]}, {"id": "A2", "name": "Incline and delts", "rule": "Straight sets. Finish all sets of one exercise, then move on.", "slots": [{"options": ["dumbbell-incline-bench-press", "barbell-incline-bench-press", "barbell-bench-press"], "sets": 3, "min": 8, "max": 12, "rir": 2, "rest": 150, "note": "Upper chest."}, {"options": ["dumbbell-lateral-raise", "cable-one-arm-lateral-raise", "cable-lateral-raise"], "sets": 3, "min": 12, "max": 20, "rir": 2, "rest": 75, "note": "The only raise today, so it gets a fresh shoulder."}]}, {"id": "A3", "name": "Triceps", "rule": "Straight sets. Finish all sets of one exercise, then move on.", "slots": [{"options": ["dumbbell-standing-triceps-extension", "dumbbell-seated-triceps-extension", "cable-overhead-triceps-extension-rope-attachment"], "sets": 3, "min": 10, "max": 15, "rir": 2, "rest": 60, "note": "Dumbbells rather than the cable, as you asked. Overhead is what loads the long head."}, {"options": ["cable-pushdown-with-rope-attachment", "cable-one-arm-tricep-pushdown", "dumbbell-lying-triceps-extension"], "sets": 3, "min": 10, "max": 15, "rir": 2, "rest": 60, "note": "Rope instead of the V-bar. This is the only thing in the week that loads the lateral head."}]}]}, {"id": "B", "name": "Back and biceps", "focus": "Your old Day B: two rows, lateral delts, arms — with a press so it is not four pulls", "groups": [{"id": "B1", "name": "Row and press", "rule": "Straight sets. Finish all sets of one exercise, then move on.", "slots": [{"options": ["dumbbell-one-arm-bent-over-row", "barbell-bent-over-row", "cable-seated-row"], "sets": 3, "min": 8, "max": 12, "rir": 2, "rest": 120, "note": "Lats, one side at a time."}, {"options": ["dumbbell-bench-press", "barbell-bench-press", "cable-seated-chest-press"], "sets": 3, "min": 8, "max": 12, "rir": 2, "rest": 150, "note": "Moved here off Day C. It keeps the two rows apart and gives the week a third press."}]}, {"id": "B2", "name": "Row and delts", "rule": "Straight sets. Finish all sets of one exercise, then move on.", "slots": [{"options": ["dumbbell-incline-row", "cable-rope-seated-row", "cable-seated-wide-grip-row"], "sets": 3, "min": 10, "max": 12, "rir": 2, "rest": 120, "note": "Chest supported, so your back works and your hips cannot cheat."}, {"options": ["cable-one-arm-lateral-raise", "dumbbell-lateral-raise", "cable-lateral-raise"], "sets": 3, "min": 12, "max": 20, "rir": 2, "rest": 75, "note": "One arm at a time, and the only raise today."}]}, {"id": "B3", "name": "Arms", "rule": "Straight sets. Finish all sets of one exercise, then move on.", "slots": [{"options": ["dumbbell-standing-reverse-curl", "cable-reverse-curl", "barbell-reverse-curl"], "sets": 3, "min": 12, "max": 20, "rir": 2, "rest": 60, "note": "Dumbbells, not the bar. The only wrist extensor work in the week."}, {"options": ["dumbbell-cross-body-hammer-curl", "dumbbell-hammer-curl", "dumbbell-standing-biceps-curl"], "sets": 3, "min": 10, "max": 15, "rir": 2, "rest": 60, "note": "The only curl today."}]}]}, {"id": "C", "name": "Shoulders and top-ups", "focus": "Your old Day C: shoulder press, a row, skull crushers, a curl — and an easier forearm finisher", "groups": [{"id": "C1", "name": "Press and row", "rule": "Straight sets. Finish all sets of one exercise, then move on.", "slots": [{"options": ["dumbbell-seated-shoulder-press", "barbell-seated-overhead-press", "dumbbell-standing-overhead-press"], "sets": 3, "min": 8, "max": 12, "rir": 2, "rest": 150, "note": "Front delts."}, {"options": ["cable-seated-row", "cable-seated-wide-grip-row", "barbell-bent-over-row"], "sets": 3, "min": 8, "max": 12, "rir": 2, "rest": 120, "note": "Back thickness."}]}, {"id": "C2", "name": "Rear delts and triceps", "rule": "Straight sets. Finish all sets of one exercise, then move on.", "slots": [{"options": ["cable-standing-rear-delt-row-with-rope", "cable-cross-over-revers-fly", "dumbbell-rear-lateral-raise"], "sets": 3, "min": 12, "max": 20, "rir": 2, "rest": 75, "note": "Face pulls, moved here off Day B so they are not done on the same day as a lateral raise."}, {"options": ["barbell-lying-triceps-extension-skull-crusher", "ez-bar-standing-french-press", "dumbbell-lying-triceps-extension"], "sets": 3, "min": 10, "max": 15, "rir": 2, "rest": 60, "note": "Skull crushers, kept where you had them."}]}, {"id": "C3", "name": "Arms and forearms", "rule": "Straight sets. Finish all sets of one exercise, then move on.", "slots": [{"options": ["dumbbell-incline-curl", "dumbbell-standing-biceps-curl", "cable-curl"], "sets": 3, "min": 10, "max": 15, "rir": 2, "rest": 60, "note": "Incline, which is the long head of the biceps."}, {"options": ["dumbbell-over-bench-wrist-curl", "dumbbell-seated-palms-up-wrist-curl", "dumbbell-reverse-wrist-curl"], "sets": 3, "min": 12, "max": 20, "rir": 2, "rest": 60, "note": "The easier forearm movement that replaced the barbell reverse curl. One arm over a bench."}]}]}]}};
 /* Corrections to the bank, from a pass over all 145 entries. Most are increments:
    a 2.5kg jump is not available on a cable stack that moves in 5s, so the app was
    prescribing loads the machine cannot make. The rest are rep ranges that did not
@@ -125,6 +125,18 @@ const CLIP_FIX = {
 };
 /* The saved program carries its own copy of clip, so fixing the bank alone
    would leave his installed program on the old one forever. Idempotent. */
+/* He asked for one minute instead of one and a half. The old 90s rests were
+   all on isolation work, so the rule is the whole change: a 90 becomes a 60,
+   in the template above and in the program already saved on his phone. The
+   heavy presses (150s) and rows (120s) are untouched. Idempotent. */
+const OLD_REST = 90, NEW_REST = 60;
+function applyRestFix(st){
+  const fix=ex=>{ if(ex&&Number(ex.rest)===OLD_REST) ex.rest=NEW_REST; };
+  for(const ex of (st.program||[]).flatMap(d=>d.groups||[]).flatMap(g=>g.exercises||[])) fix(ex);
+  for(const k of Object.keys(st.exerciseIndex||{})) fix(st.exerciseIndex[k]);
+  for(const ex of Object.values(st.session?.exerciseSwaps||{})) fix(ex);
+  for(const ex of (st.session?.extras||[])) fix(ex);
+}
 function applyClipFix(st){
   for(const ex of (st.program||[]).flatMap(d=>d.groups||[]).flatMap(g=>g.exercises||[])) if(CLIP_FIX[ex.id]) ex.clip=CLIP_FIX[ex.id];
   for(const k of Object.keys(st.exerciseIndex||{})) if(CLIP_FIX[k]) st.exerciseIndex[k].clip=CLIP_FIX[k];
@@ -209,6 +221,8 @@ function fmtEntry(e){
 function uid(){return 's'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function now(){return Date.now()}
 function dateDaysAgo(n){const d=new Date();d.setDate(d.getDate()-n);return localDateKey(d)}
+function addDays(key,n){const d=new Date(key+'T00:00:00');d.setDate(d.getDate()+n);return localDateKey(d)}
+function dayName(key){return new Date(key+'T00:00:00').toLocaleDateString(undefined,{weekday:'long'})}
 function relTime(ts){const s=Math.max(0,(Date.now()-ts)/1000);if(s<60)return'just now';if(s<3600)return`${Math.floor(s/60)}m ago`;if(s<86400)return`${Math.floor(s/3600)}h ago`;return`${Math.floor(s/86400)}d ago`}
 function round25(x){return Math.round(x/2.5)*2.5}
 function debounce(fn,ms){let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}}
@@ -371,6 +385,7 @@ function migrate(raw){
   disambiguate(n);
   relinkLegacyIds(n);
   applyClipFix(n);
+  applyRestFix(n);
   n.sessions = n.sessions.filter(s=>s&&s.entries).map(s=>normalizeSession(s,n));
   n.currentDayIndex = Number.isInteger(n.currentDayIndex)?clamp(n.currentDayIndex,0,n.program.length-1):0;
   if (n.session && n.session.dayIndex==null) n.session=null;
@@ -399,6 +414,10 @@ function save(){
   state.settings.updatedAt = now();
   saveFailed = !writeMain(JSON.stringify(state));
   IDB.mirror(state);
+  /* Every change to the ledger goes through here — a logged session, a deleted
+     one, an edited one, a restored backup — so this is the one place the chain
+     reminder can be rebuilt without a second rule somewhere remembering to. */
+  chainNoteSoon();
   if (state.settings.autoSync && state.settings.gistToken && state.settings.gistId) pushSoon();
 }
 /* The live ledger outranks a snapshot, but not the last one. Free space only for
@@ -897,14 +916,40 @@ function weeklyMuscleSets(){
   MUSCLES.forEach(m=>out[m]=Math.round(out[m]*10)/10);
   return out;
 }
-/* NEW: week streak — consecutive weeks (ending this week) with 3+ sessions. */
+/* Consistency is the one thing the app cannot do for him, so it is the one
+   thing with its own counter. The chain counts training DAYS in an unbroken
+   run, where unbroken means never leaving more than CHAIN_GAP days between
+   them. Rest days are part of the programme, so they never break it and
+   nothing anywhere counts them as "missed" — a counter that calls four rest
+   days a week a failure teaches you to close the app.
+   WEEK_TARGET is the one place the weekly session target is written: the
+   streak below and every target shown on screen read it from here. */
+const CHAIN_GAP = 4;
+const WEEK_TARGET = 3;
+function chainInfo(){
+  const days=[...new Set(sortedSessions().map(s=>s.date))].sort();
+  const week=weeklyWindow().length;
+  if(!days.length) return {count:0,best:0,daysLeft:null,deadline:null,alive:false,week,breaks:[]};
+  const gap=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/86400000);
+  let run=1,best=1;const breaks=[];
+  for(let i=1;i<days.length;i++){
+    if(gap(days[i-1],days[i])<=CHAIN_GAP) run++;
+    else {breaks.push(days[i-1]);run=1}
+    if(run>best)best=run;
+  }
+  const last=days[days.length-1], since=gap(last,today()), alive=since<=CHAIN_GAP;
+  if(!alive)breaks.push(last);
+  return {count:alive?run:0,best,daysLeft:alive?CHAIN_GAP-since:null,
+          deadline:addDays(last,CHAIN_GAP),alive,week,breaks};
+}
+/* NEW: week streak — consecutive weeks (ending this week) with WEEK_TARGET+ sessions. */
 function weekStreak(){
   const logs=sortedSessions(); if(!logs.length) return 0;
   const weekOf=ts=>{const d=new Date(ts);const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);d.setHours(0,0,0,0);return d.getTime()};
   const counts={}; logs.forEach(s=>{const w=weekOf(s.timestamp);counts[w]=(counts[w]||0)+1});
   let streak=0, w=weekOf(Date.now());
-  if((counts[w]||0)>=3){streak=1;w-=7*86400000} else {w-=7*86400000}
-  while((counts[w]||0)>=3){streak++;w-=7*86400000}
+  if((counts[w]||0)>=WEEK_TARGET){streak=1;w-=7*86400000} else {w-=7*86400000}
+  while((counts[w]||0)>=WEEK_TARGET){streak++;w-=7*86400000}
   return streak;
 }
 /* ============ ADVANCED LAYER (v3) — readiness + training blocks ============ */
@@ -1237,9 +1282,92 @@ function tickRest(){
   const t=document.getElementById('rest-time'); if(t) t.textContent=restLabel();  // partial update, no full re-render
   const rg=document.getElementById('rest-ring'); if(rg) rg.setAttribute('stroke-dashoffset',((1-restFrac())*138.2).toFixed(1));
 }
-function startRest(sec){restTotal=sec;restUntil=Date.now()+sec*1000;clearInterval(restTimer);restTimer=setInterval(tickRest,500);const bar=document.getElementById('restbar');if(bar)bar.outerHTML=renderRestBar();else render()}
+/* Reminders.
+
+   The rest timer below is a setInterval, a beep and a vibrate, and iOS
+   suspends all three the moment the phone locks or the app goes to the
+   background — which is exactly where a phone is between sets. So the timer
+   could only ever fire while he was already looking at it. The system has to
+   hold the reminder instead, which is what the native bridge does. Local
+   notifications need no entitlement, so this works on free signing.
+
+   Nothing here is scheduled on the website: no bridge, no reminders, and the
+   in-app beep stays as it was. */
+const REST_NOTE='lifts-rest', SLOW_NOTE='lifts-slow', CHAIN_NOTE='lifts-chain';
+const Notify = {
+  asked:false, granted:false, pending:null,
+  get bridge(){ return window.webkit?.messageHandlers?.notify || null; },
+  async call(op,extra){
+    if(!this.bridge) return null;
+    try{ return await this.bridge.postMessage({op,...(extra||{})}); }
+    catch(_){ return null; }
+  },
+  /* Asked once, in context — the first rest of the first session, when what the
+     permission is for is obvious. A refusal is reported, once: a reminder that
+     silently never arrives is worse than none. */
+  /* The two reminders of a rest are scheduled together, so both reach this at
+     once. A plain "asked" flag made the second call read the answer before the
+     first had one and give up — the in-flight request is held and shared
+     instead, which is also what keeps it to a single system prompt. */
+  ask(){
+    if(!this.bridge) return Promise.resolve(false);
+    if(!this.pending) this.pending=(async()=>{
+      this.asked=true;
+      const r=await this.call('permission');
+      this.granted=!!(r&&r.granted);
+      if(r&&r.asked&&!r.granted) flash('Reminders are off. iOS Settings → Brunian Lifts → Notifications.');
+      return this.granted;
+    })();
+    return this.pending;
+  },
+  /* A silent read of where permission stands. Used on launch, so re-arming a
+     reminder can never be the thing that throws up a permission sheet. */
+  async refresh(){
+    const r=await this.call('permission',{ask:false});
+    if(r){ this.granted=!!r.granted; if(r.determined) this.asked=true; }
+    return this.granted;
+  },
+  async schedule(id,seconds,title,body){
+    if(!(await this.ask())) return null;
+    return this.call('schedule',{id,seconds:Math.round(seconds),title,body:body||''});
+  },
+  cancel(...ids){ return this.call('cancel',{ids}); }
+};
+/* Both of the reminders he asked for, scheduled from the one place a rest can
+   ever begin. The second is not a second timer: it is the "are you still
+   here" nudge, at two minutes from the logged set, or a minute past the rest
+   when the rest itself is longer than that. */
+function scheduleRestNotes(sec,label){
+  if(!Notify.bridge) return;
+  const slow=Math.max(120,sec+60), mins=Math.round(slow/60);
+  const what=label?` on ${label}`:'';
+  Notify.schedule(REST_NOTE,sec,'Rest done',label?`Next set of ${label}.`:'Next set.');
+  Notify.schedule(SLOW_NOTE,slow,'Still training?',`${mins} minutes since your last set${what}.`);
+}
+/* The one that is actually about turning up. Fires on the morning the chain
+   would die, and is rebuilt from chainInfo() every time, so it can never
+   describe a chain he no longer has. */
+const chainNoteSoon = debounce(()=>scheduleChainNote(), 2000);
+async function scheduleChainNote(){
+  if(!Notify.bridge) return;
+  /* Permission is only ever asked for at the first rest of a session, where it
+     is obvious what it is for. Here we read it, and if it has not been granted
+     yet we leave whatever is already armed alone rather than cancelling a good
+     reminder and replacing it with nothing. */
+  if(!(await Notify.refresh())) return;
+  await Notify.cancel(CHAIN_NOTE);
+  const c=chainInfo();
+  if(!c.alive||c.daysLeft==null) return;
+  const secs=(new Date(c.deadline+'T10:00:00').getTime()-Date.now())/1000;
+  if(secs<60) return;
+  const next=planDay(state.currentDayIndex);
+  await Notify.schedule(CHAIN_NOTE,secs,
+    `Last day of your ${c.count}-session chain`,
+    `Day ${next.id} · ${next.name}. Train today and it survives.`);
+}
+function startRest(sec,label){scheduleRestNotes(sec,label);restTotal=sec;restUntil=Date.now()+sec*1000;clearInterval(restTimer);restTimer=setInterval(tickRest,500);const bar=document.getElementById('restbar');if(bar)bar.outerHTML=renderRestBar();else render()}
 function changeRest(d){if(!restUntil)restUntil=Date.now();restUntil=Math.max(Date.now(),restUntil+d*1000);restTotal=Math.max(1,restTotal+d);const t=document.getElementById('rest-time');if(t)t.textContent=restLabel();const rg=document.getElementById('rest-ring');if(rg)rg.setAttribute('stroke-dashoffset',((1-restFrac())*138.2).toFixed(1))}
-function clearRest(){restUntil=null;clearInterval(restTimer);restTimer=null;const bar=document.getElementById('restbar');if(bar)bar.outerHTML=renderRestBar()}
+function clearRest(){Notify.cancel(REST_NOTE,SLOW_NOTE);restUntil=null;clearInterval(restTimer);restTimer=null;const bar=document.getElementById('restbar');if(bar)bar.outerHTML=renderRestBar()}
 function beep(){try{if(!state.settings.soundOn)return;const ctx=new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.setValueAtTime(.001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.18,ctx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.5);o.start();o.stop(ctx.currentTime+.55)}catch(_){}}
 function vibrate(pat){try{navigator.vibrate&&navigator.vibrate(pat)}catch(_){}}
 async function holdWake(on){
@@ -1375,7 +1503,7 @@ function logSet(exId,index){
   save();
   /* A heavy compound and a lateral raise do not need the same rest, so the
      exercise's own figure wins over the global default when it has one. */
-  if(!was && state.settings.autoRest) startRest(Number(exById(exId).rest)||state.settings.restSec||60);
+  if(!was && state.settings.autoRest) startRest(Number(exById(exId).rest)||state.settings.restSec||60, exById(exId).name);
   render();
 }
 function logWarmup(exId,index){if(!state.session)return;const d=state.session.draft[exId];if(!d||!d.warmups||!d.warmups[index])return;d.warmups[index].done=!d.warmups[index].done;save();render()}
@@ -1983,8 +2111,25 @@ function renderMuscleVolume(){
   const untrained=MUSCLES.filter(m=>!planned[m]);
   return `<div class="card"><div class="row" style="padding-top:0"><div><strong>Weekly muscle volume</strong><div class="small faint">Sets actually logged in the last 7 days. The pale marker is what your program prescribes for that muscle.</div></div></div><div class="mv">${rows}</div>${untrained.length?`<div class="small muted" style="margin-top:10px">Trained zero times a week: ${untrained.map(m=>MUSCLE_LABEL[m]).join(', ')}. That is a choice, not a gap the app can fill for you.</div>`:''}</div>`;
 }
-function renderTrainingTracker(){const set=new Set(state.sessions.map(s=>s.date));let dots='';for(let i=13;i>=0;i--){const d=dateDaysAgo(i);const done=set.has(d);const cls=done?'done':(i>0?'missed':'today');dots+=`<div class="tracker-dot ${cls}" title="${d}"></div>`}const s=trainingSummary();return`<div class="card"><div class="row" style="padding-top:0"><div><strong>Training tracker</strong><div class="small faint">Last session: ${s.last?`${s.last.date} · Day ${s.last.day}`:'None yet'}</div></div><div class="mono">Missed ${s.missed}</div></div><div class="tracker-days">${dots}</div></div>`}
+/* Rest days are programmed, so an untrained day is neutral here. Only a day
+   the chain actually died on is marked, and only once. */
+function renderTrainingTracker(){const set=new Set(state.sessions.map(s=>s.date));const c=chainInfo();const broke=new Set(c.breaks.map(d=>addDays(d,CHAIN_GAP+1)));let dots='';for(let i=13;i>=0;i--){const d=dateDaysAgo(i);const cls=set.has(d)?'done':(i===0?'today':(broke.has(d)?'missed':''));dots+=`<div class="tracker-dot ${cls}" title="${d}${set.has(d)?' · trained':(broke.has(d)?' · chain broke':'')}"></div>`}const s=trainingSummary();return`<div class="card"><div class="row" style="padding-top:0"><div><strong>Training tracker</strong><div class="small faint">Last session: ${s.last?`${s.last.date} · Day ${s.last.day}`:'None yet'}</div></div><div class="mono">${c.count?`${c.count} chain`:`Best ${c.best}`}</div></div><div class="tracker-days">${dots}</div></div>`}
 
+/* The chain, in two pieces: a line at the top of the home screen that says
+   what is at stake today, and the numbers beside it. Everything is derived
+   from chainInfo(), so the line and the count can never disagree. */
+function renderChainNote(){
+  const c=chainInfo();
+  if(!c.count) return c.best
+    ? `<div class="banner"><strong>Chain broken</strong><div>Your best run was ${c.best} session${c.best===1?'':'s'}. Log today and the new one starts at 1.</div></div>`
+    : '';
+  if(c.daysLeft===0) return `<div class="banner bad"><strong>${c.count}-session chain ends today</strong><div>Train today to keep it. ${c.week} of ${WEEK_TARGET} sessions logged this week.</div></div>`;
+  return `<div class="banner warn"><strong>${c.count}-session chain</strong><div>Alive until ${esc(dayName(c.deadline))} — ${c.daysLeft} day${c.daysLeft===1?'':'s'} left. ${c.week} of ${WEEK_TARGET} sessions logged this week.</div></div>`;
+}
+function renderChainMetrics(){
+  const c=chainInfo(),sum=trainingSummary();
+  return `<div class="grid3"><div class="metric"><div class="num" style="color:${c.count?'var(--gold2)':'var(--ink2)'}">${c.count}</div><div class="lab">Chain</div></div><div class="metric"><div class="num">${c.week}/${WEEK_TARGET}</div><div class="lab">This week</div></div><div class="metric"><div class="num">${sum.prs}</div><div class="lab">PRs</div></div></div>`;
+}
 function renderTodayTargets(dayIndex){const day=planDay(dayIndex);const cards=day.groups.flatMap(g=>g.exercises).map(ex=>{const last=latestEntryFor(ex),target=targetEntry(ex),impact=targetImpact(ex);return`<div class="row"><div><strong>${esc(ex.name)}</strong><div class="small faint">Last: ${esc(fmtEntry(last))}</div><div class="small muted">Target: ${esc(fmtEntry(target))}</div></div><div class="mono" style="color:var(--gold2)">+${impact}</div></div>`}).join('');return`<div class="card"><div class="eyebrow">Today's target</div><div class="small muted" style="margin-top:7px">Beat these numbers to move the score. Targets come from your latest logged performance.</div>${cards}</div>`}
 
 /* Readiness gauge — acute:chronic ratio on a zoned band. */
@@ -2049,13 +2194,13 @@ function renderHome(){
   else if(!state.sessions.length){todayBanner=`<div class="today-cta"><strong>Open your ledger</strong><div>Log Day ${next.id} · ${esc(next.name)} to set the baseline every score is measured against.</div></div>`;}
   else{const _m=state.sessions.length>=2?whatIf()[0]:null;todayBanner=`<button class="today-cta" data-action="start" data-day="${state.currentDayIndex}"><strong>Today · Day ${next.id} — ${esc(next.name)}</strong><div>${_m?`Highest-leverage move: ${esc(_m.ex.name)} → ${esc(fmtEntry(_m.t))} for +${_m.delta} OVR.`:'Beat your targets to move the score.'}</div></button>`;}
   const fresh=!state.sessions.length&&!state.session;
-  return `<div class="shell"><div id="toast-slot">${renderToast()}</div>${renderHead('home')}${renderRecoveryBanner()}${renderHealthBanner()}${todayBanner}
+  return `<div class="shell"><div id="toast-slot">${renderToast()}</div>${renderHead('home')}${renderRecoveryBanner()}${renderHealthBanner()}${fresh?'':renderChainNote()}${todayBanner}
   <div class="home-grid"><div class="hg-main">
   <section class="hero"><div class="eyebrow">Strength ledger</div><div class="level-head"><div><div class="level" style="color:${scoreColor(p.overall)}">${p.overall}</div><div class="sub">100 is your goal standard. The score updates only from logged performance.</div></div><div class="rank" style="color:${scoreColor(p.overall)}">${rank(p.overall)}</div></div>${fresh?renderFirstRun(next):renderRadar(p,b)}<button class="primary" data-action="start" data-day="${state.session?state.session.dayIndex:state.currentDayIndex}">${state.session?'Resume workout':'Start Day '+next.id+' · '+esc(next.name)}</button></section>
   ${fresh?'':renderTodayTargets(state.currentDayIndex)}
   </div><div class="hg-side">
   ${deload.map(d=>`<div class="banner warn"><strong>Deload advised</strong><div>${esc(d)}</div></div>`).join('')}
-  ${fresh?'':`<div class="grid3"><div class="metric"><div class="num">${sum.weekly}</div><div class="lab">This week</div></div><div class="metric"><div class="num">${sum.total}</div><div class="lab">Sessions</div></div><div class="metric"><div class="num">${sum.prs}</div><div class="lab">PRs</div></div></div>`}
+  ${fresh?'':renderChainMetrics()}
   ${fresh?'':renderReadiness(false)}
   ${fresh?'':renderHeatmap()}
   ${fresh?'':renderMuscleVolume()}
@@ -2415,7 +2560,7 @@ function renderMaxChart(){const rows=uniqueExercises().map(ex=>{const curr=entry
 
 function renderSummary(){const p=computeProfile(),b=bestProfile(),sum=trainingSummary();const advice=nextScoreAdvice();return`<div class="shell"><div id="toast-slot">${renderToast()}</div>${renderHead('summary')}<section class="hero"><div class="eyebrow">Summary sheet</div><div class="level-head"><div><div class="title" style="color:${scoreColor(p.overall)}">Overall ${p.overall}</div><div class="sub">Current performance against your 100-score goal standards.</div></div><div class="rank" style="color:${scoreColor(p.overall)}">${rank(p.overall)}</div></div></section><div class="grid3"><div class="metric"><div class="num">${sum.total}</div><div class="lab">Sessions</div></div><div class="metric"><div class="num">${sum.prs}</div><div class="lab">PRs</div></div><div class="metric"><div class="num">${bodyweight()}</div><div class="lab">Body KG</div></div></div><div class="section"><h2>Next score increase</h2><span>Actionable</span></div><div class="card"><ol class="feedback-list">${advice.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div><div class="section"><h2>Strength ledger</h2><span>Tap a lift</span></div>${renderMaxChart()}<div class="section"><h2>Category sheet</h2><span>Current vs best</span></div><div class="card">${radarAxes().map(a=>`<div class="row"><div><strong>${a.label}</strong><div class="small faint">Best ${b[a.key]}</div></div><div class="mono" style="color:${scoreColor(p[a.key])}">${p[a.key]}</div></div>`).join('')}</div></div>`}
 
-function renderWeekly(){const list=weeklyWindow(),weak=weakPoint(),proj=projection();let best='None yet',bestScore=-1;for(const ex of uniqueExercises()){const sc=scoreFromEntry(ex,latestEntryFor(ex));if(sc>bestScore){bestScore=sc;best=ex.name}}const worst=weak.exercises[0]?.ex.name||'None yet';const stuck=uniqueExercises().map(ex=>({ex,p:plateauInfo(ex)})).filter(x=>x.p.stuck);const deload=deloadAdvice();return`<div class="shell"><div id="toast-slot">${renderToast()}</div>${renderHead('weekly')}<section class="hero"><div class="eyebrow">Weekly review</div><div class="title">${list.length} session${list.length===1?'':'s'}</div><div class="sub">A coaching summary for the last seven days.</div></section><div class="grid2"><div class="metric"><div class="num">${totalVolumeForSessions(list)}</div><div class="lab">KG volume</div></div><div class="metric"><div class="num">${list.reduce((s,x)=>s+(x.prs?x.prs.length:0),0)}</div><div class="lab">PRs</div></div><div class="metric"><div class="num">${trainingSummary().missed}</div><div class="lab">Missed days</div></div><div class="metric"><div class="num">${computeProfile().overall}</div><div class="lab">OVR</div></div></div>${deload.map(d=>`<div class="banner warn"><strong>Deload advised</strong><div>${esc(d)}</div></div>`).join('')}${renderReadiness(true)}${renderBlockCard()}${renderMuscleVolume()}<div class="section"><h2>Coach recommendation</h2><span>Next 7 days</span></div><div class="card"><div class="row"><div><strong>Weakest area: ${weak.area.label}</strong><div class="small faint">Best focus: ${weak.exercises.map(x=>x.ex.name).join(' and ')||'Log more data'}</div></div><div class="mono" style="color:${scoreColor(weak.area.score)}">${weak.area.score}</div></div><ol class="feedback-list">${(weak.exercises.length?weak.exercises.map(x=>`Add 1 to 2 total reps on ${x.ex.name}, aiming for ${fmtEntry(targetEntry(x.ex))}.`):['Complete two more sessions to generate a target.']).map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>${stuck.length?`<div class="section"><h2>Plateau watch</h2><span>${stuck.length} lift${stuck.length===1?'':'s'}</span></div><div class="card">${stuck.map(x=>`<div class="row"><div><strong>${esc(x.ex.name)}</strong><div class="small faint">${x.p.since} sessions since the last estimated-max PR.</div></div><button class="secondary" data-action="exercise" data-ex="${x.ex.id}">Open</button></div>`).join('')}</div>`:''}<div class="section"><h2>Weekly facts</h2><span>Summary</span></div><div class="card"><div class="row"><span>Best exercise</span><strong>${esc(best)}</strong></div><div class="row"><span>Weakest exercise</span><strong>${esc(worst)}</strong></div><div class="row"><span>Projection</span><strong>${esc(proj.message)}</strong></div></div>${renderTrainingTracker()}</div>`}
+function renderWeekly(){const list=weeklyWindow(),weak=weakPoint(),proj=projection();let best='None yet',bestScore=-1;for(const ex of uniqueExercises()){const sc=scoreFromEntry(ex,latestEntryFor(ex));if(sc>bestScore){bestScore=sc;best=ex.name}}const worst=weak.exercises[0]?.ex.name||'None yet';const stuck=uniqueExercises().map(ex=>({ex,p:plateauInfo(ex)})).filter(x=>x.p.stuck);const deload=deloadAdvice();return`<div class="shell"><div id="toast-slot">${renderToast()}</div>${renderHead('weekly')}<section class="hero"><div class="eyebrow">Weekly review</div><div class="title">${list.length} session${list.length===1?'':'s'}</div><div class="sub">A coaching summary for the last seven days.</div></section><div class="grid2"><div class="metric"><div class="num">${totalVolumeForSessions(list)}</div><div class="lab">KG volume</div></div><div class="metric"><div class="num">${list.reduce((s,x)=>s+(x.prs?x.prs.length:0),0)}</div><div class="lab">PRs</div></div><div class="metric"><div class="num">${chainInfo().count}</div><div class="lab">Chain</div></div><div class="metric"><div class="num">${computeProfile().overall}</div><div class="lab">OVR</div></div></div>${deload.map(d=>`<div class="banner warn"><strong>Deload advised</strong><div>${esc(d)}</div></div>`).join('')}${renderReadiness(true)}${renderBlockCard()}${renderMuscleVolume()}<div class="section"><h2>Coach recommendation</h2><span>Next 7 days</span></div><div class="card"><div class="row"><div><strong>Weakest area: ${weak.area.label}</strong><div class="small faint">Best focus: ${weak.exercises.map(x=>x.ex.name).join(' and ')||'Log more data'}</div></div><div class="mono" style="color:${scoreColor(weak.area.score)}">${weak.area.score}</div></div><ol class="feedback-list">${(weak.exercises.length?weak.exercises.map(x=>`Add 1 to 2 total reps on ${x.ex.name}, aiming for ${fmtEntry(targetEntry(x.ex))}.`):['Complete two more sessions to generate a target.']).map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>${stuck.length?`<div class="section"><h2>Plateau watch</h2><span>${stuck.length} lift${stuck.length===1?'':'s'}</span></div><div class="card">${stuck.map(x=>`<div class="row"><div><strong>${esc(x.ex.name)}</strong><div class="small faint">${x.p.since} sessions since the last estimated-max PR.</div></div><button class="secondary" data-action="exercise" data-ex="${x.ex.id}">Open</button></div>`).join('')}</div>`:''}<div class="section"><h2>Weekly facts</h2><span>Summary</span></div><div class="card"><div class="row"><span>Best exercise</span><strong>${esc(best)}</strong></div><div class="row"><span>Weakest exercise</span><strong>${esc(worst)}</strong></div><div class="row"><span>Projection</span><strong>${esc(proj.message)}</strong></div></div>${renderTrainingTracker()}</div>`}
 
 function trendPoints(ex){return sessionsForEx(ex).map(x=>({date:x.session.date,value:entryEst(ex,x.entry),session:x.session,entry:x.entry}))}
 /* ============ CHART ENGINE ================================================
@@ -2592,7 +2737,7 @@ function renderData(){
     ${empty.length?`<button class="secondary danger block" style="margin-top:11px" data-action="purge-empty">Delete all ${empty.length} empty session${empty.length===1?'':'s'}</button>`:''}</div>`;})()}
   <div class="card"><div class="row" style="padding-top:0"><div><strong>Snapshots</strong><div class="small faint">Automatic local restore points — one per training day plus pre-import, pre-reset and pre-restore.</div></div><button class="secondary" data-action="snap-now">Snapshot now</button></div>${snaps.length?snaps.map(s=>`<div class="row"><div><strong>${esc(s.label)}</strong><div class="small faint">${s.sessions} sessions · ${relTime(s.at)}</div></div><button class="secondary" data-action="snap-restore" data-key="${esc(s.key)}">Restore</button></div>`).join(''):'<div class="small faint">No snapshots yet. One is taken automatically after every finished session.</div>'}</div>
   <div class="card"><div class="row" style="padding-top:0"><div><strong>Workout settings</strong><div class="small faint">Rest, sound and the plate calculator bar.</div></div></div>
-    <div class="formgrid"><div class="field"><label>Rest seconds</label><input type="number" step="5" min="15" max="600" value="${state.settings.restSec}" data-setting="restSec"></div><div class="field"><label>Bar weight KG</label><input type="number" step="2.5" min="0" max="30" value="${state.settings.barWeight}" data-setting="barWeight"></div></div>
+    <div class="formgrid"><div class="field"><label>Rest for added lifts</label><input type="number" step="5" min="15" max="600" value="${state.settings.restSec}" data-setting="restSec"></div><div class="field"><label>Bar weight KG</label><input type="number" step="2.5" min="0" max="30" value="${state.settings.barWeight}" data-setting="barWeight"></div></div>
     <div class="session-actions" style="margin-top:10px"><button class="secondary" data-action="toggle-autorest">${state.settings.autoRest?'Auto rest: on':'Auto rest: off'}</button><button class="secondary" data-action="toggle-sound">${state.settings.soundOn?'Sound: on':'Sound: off'}</button><button class="secondary ${state.settings.advancedMode?'gold':''}" data-action="toggle-advanced">${state.settings.advancedMode?'Advanced mode: on':'Advanced mode: off'}</button></div>
     <div class="small faint" style="margin-top:9px">Advanced mode adds per-set effort logging (RPE) in workouts and the training-block planner in Coach.</div></div>
   <div class="card"><div class="row" style="padding-top:0"><div><strong>Danger zone</strong><div class="small faint">Reset is double-confirmed and leaves a pre-reset snapshot.</div></div><button class="secondary danger" data-action="reset">Reset local data</button></div></div></div>`;
@@ -2864,6 +3009,9 @@ if(state.settings.autoSync&&state.settings.gistToken&&state.settings.gistId){
 /* Offline shell: register the service worker. No-op on file:// or unsupported browsers. */
 /* The card cannot know whether the wrapper is hosting it until it asks. */
 FolderBackup.refresh().then(()=>{ if(FolderBackup.available) render(); });
+/* Opening the app is also a chance the reminder is stale — a day has passed
+   since it was set, or it was never set because the chain started elsewhere. */
+scheduleChainNote();
 
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});

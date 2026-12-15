@@ -1,6 +1,7 @@
 import UIKit
 import WebKit
 import UniformTypeIdentifiers
+import UserNotifications
 
 /*  Brunian Lifts, wrapped.
 
@@ -33,6 +34,9 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
 
   func application(_ application: UIApplication,
                    didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    // Must be set before the app finishes launching, or a notification that
+    // arrives while the app is open is swallowed instead of shown.
+    NotifyBridge.shared.activate()
     let window = UIWindow(frame: UIScreen.main.bounds)
     window.rootViewController = WebAppViewController()
     window.makeKeyAndVisible()
@@ -71,6 +75,14 @@ final class WebAppViewController: UIViewController, WKNavigationDelegate, WKUIDe
     // the JS side, which is what lets the web app wait for the real result.
     config.userContentController.addScriptMessageHandler(BackupBridge.shared, contentWorld: .page, name: "backup")
 
+    /* Reminders. A rest timer that only beeps while the app is open is no timer
+       at all — the phone is in a pocket or locked between sets, which is when
+       the web app's setInterval, its beep and its vibrate are all suspended.
+       Local notifications are delivered by the system instead, so they arrive
+       with the screen off. They need no entitlement and no developer programme,
+       unlike push, which is why this works on a free signing certificate. */
+    config.userContentController.addScriptMessageHandler(NotifyBridge.shared, contentWorld: .page, name: "notify")
+
     let web = WKWebView(frame: .zero, configuration: config)
     web.navigationDelegate = self
     web.uiDelegate = self
@@ -97,6 +109,18 @@ final class WebAppViewController: UIViewController, WKNavigationDelegate, WKUIDe
     c.scheme = appScheme
     c.host = appHost
     c.path = "/index.html"
+    #if DEBUG
+    /* Probe pages are only worth anything when they run over this scheme, in
+       this web view, with these handlers — a localhost server hands out MIME
+       types, ranges and a secure context for free and so proves nothing about
+       the app. Debug builds only, so the shipped app always opens the ledger:
+         xcrun simctl launch booted com.brunomartin.brunianlifts -startPage ncheck.html */
+    if let i = ProcessInfo.processInfo.arguments.firstIndex(of: "-startPage"),
+       i + 1 < ProcessInfo.processInfo.arguments.count {
+      let page = ProcessInfo.processInfo.arguments[i + 1]
+      if !page.contains("/") && !page.contains("..") { c.path = "/" + page }
+    }
+    #endif
     webView.load(URLRequest(url: c.url!))
   }
 
@@ -221,6 +245,118 @@ final class WakeBridge: NSObject, WKScriptMessageHandler {
   @objc private func background() { UIApplication.shared.isIdleTimerDisabled = false }
   @objc private func foreground() { apply() }
   private func apply() { UIApplication.shared.isIdleTimerDisabled = wanted }
+}
+
+/*  Local notifications: the rest timer, the between-sets nudge, and the one
+    that matters for actually turning up — the day the training chain is about
+    to break.
+
+    Every op replies with what happened rather than with optimism. If
+    authorisation was refused the web app is told so, once, and shows it;
+    silently scheduling into a void is how a reminder feature rots.  */
+final class NotifyBridge: NSObject, WKScriptMessageHandlerWithReply, UNUserNotificationCenterDelegate {
+  static let shared = NotifyBridge()
+  private let centre = UNUserNotificationCenter.current()
+
+  func activate() { centre.delegate = self }
+
+  // Shown even while the app is in the foreground: mid-session the web app is
+  // open but the phone is face down on a bench, so the banner and sound are
+  // the point.
+  func userNotificationCenter(_ c: UNUserNotificationCenter, willPresent n: UNNotification,
+                              withCompletionHandler done: @escaping (UNNotificationPresentationOptions) -> Void) {
+    done([.banner, .sound])
+  }
+
+  func userContentController(_ c: WKUserContentController, didReceive message: WKScriptMessage,
+                             replyHandler: @escaping (Any?, String?) -> Void) {
+    guard let body = message.body as? [String: Any], let op = body["op"] as? String else {
+      replyHandler(nil, "notify: malformed message"); return
+    }
+    switch op {
+    case "permission":
+      // ask:false is a silent read. The app checks its standing on launch to
+      // decide whether a reminder can be re-armed, and that must never put a
+      // permission sheet in front of someone who has just opened the app.
+      let mayAsk = (body["ask"] as? NSNumber)?.boolValue ?? true
+      var options: UNAuthorizationOptions = [.alert, .sound]
+      #if DEBUG
+      // Provisional authorisation is granted silently, with no prompt. It is
+      // the only way a probe can verify on a simulator that a reminder is
+      // really armed and really delivered. Debug builds only; the app itself
+      // never asks for it, because quiet delivery is useless for a rest timer.
+      if (body["provisional"] as? NSNumber)?.boolValue == true { options.insert(.provisional) }
+      #endif
+      centre.getNotificationSettings { st in
+        if st.authorizationStatus == .notDetermined && !mayAsk {
+          DispatchQueue.main.async { replyHandler(["granted": false, "asked": false, "determined": false, "error": ""], nil) }
+        } else if st.authorizationStatus == .notDetermined {
+          self.centre.requestAuthorization(options: options) { ok, err in
+            DispatchQueue.main.async { replyHandler(["granted": ok, "asked": true, "error": err?.localizedDescription ?? ""], nil) }
+          }
+        } else {
+          let ok = st.authorizationStatus == .authorized || st.authorizationStatus == .provisional
+          DispatchQueue.main.async { replyHandler(["granted": ok, "asked": false, "determined": true, "error": ""], nil) }
+        }
+      }
+    case "schedule":
+      guard let id = body["id"] as? String, let title = body["title"] as? String else {
+        replyHandler(nil, "notify: schedule needs id and title"); return
+      }
+      let seconds = (body["seconds"] as? NSNumber)?.doubleValue ?? 0
+      guard seconds >= 1 else { replyHandler(nil, "notify: seconds must be at least 1"); return }
+      let content = UNMutableNotificationContent()
+      content.title = title
+      content.body = (body["body"] as? String) ?? ""
+      content.sound = .default
+      content.interruptionLevel = .timeSensitive
+      let req = UNNotificationRequest(identifier: id,
+                                      content: content,
+                                      trigger: UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false))
+      /*  An unauthorised add returns no error and schedules nothing. Reporting
+          that as success is precisely the failure this whole feature exists to
+          avoid, so the bridge refuses up front and then checks its work: the
+          reply is built from what the system actually holds pending, not from
+          the fact that the call did not throw.
+          Same identifier replaces rather than stacks, so re-scheduling on every
+          logged set cannot leave a queue of stale buzzes behind. */
+      centre.getNotificationSettings { st in
+        let allowed = st.authorizationStatus == .authorized || st.authorizationStatus == .provisional
+        guard allowed else {
+          DispatchQueue.main.async { replyHandler(nil, "notify: not authorised, nothing scheduled") }
+          return
+        }
+        self.centre.add(req) { err in
+          if let err = err {
+            DispatchQueue.main.async { replyHandler(nil, "notify: \(err.localizedDescription)") }
+            return
+          }
+          self.centre.getPendingNotificationRequests { pending in
+            let armed = pending.contains { $0.identifier == id }
+            DispatchQueue.main.async {
+              if armed { replyHandler(["ok": true, "armed": true, "id": id, "seconds": seconds], nil) }
+              else { replyHandler(nil, "notify: the system did not arm \(id)") }
+            }
+          }
+        }
+      }
+    case "cancel":
+      let ids = (body["ids"] as? [String]) ?? []
+      centre.removePendingNotificationRequests(withIdentifiers: ids)
+      centre.removeDeliveredNotifications(withIdentifiers: ids)
+      replyHandler(["ok": true, "cancelled": ids.count], nil)
+    case "delivered":
+      centre.getDeliveredNotifications { ns in
+        DispatchQueue.main.async { replyHandler(["ids": ns.map { $0.request.identifier }], nil) }
+      }
+    case "pending":
+      centre.getPendingNotificationRequests { reqs in
+        DispatchQueue.main.async { replyHandler(["ids": reqs.map { $0.identifier }], nil) }
+      }
+    default:
+      replyHandler(nil, "notify: unknown op \(op)")
+    }
+  }
 }
 
 /*  Writes the ledger to a folder the user picked once.
