@@ -950,23 +950,39 @@ function rotationState(st){
   let next=0; for(let i=0;i<n;i++) if(!done.has(i)){ next=i; break; }
   return {passes,done:[...done],next,total:n,left:n-done.size};
 }
-const CHAIN_GAP = 4;
+const CHAIN_GAP = 4;        // days between sessions the chain survives unaided
+const CREDIT_EVERY = 3;     // every 3 sessions of chain banks one rest day
+const CREDIT_DAYS = 3;      // each banked rest day stretches the deadline by 3
+const CREDIT_CAP = 2;       // at most two banked, so the chain still means something
 const WEEK_TARGET = 3;
+/* A streak you lose to one busy week stops being something to protect and
+   becomes a reason to stop opening the app. So consistency buys its own
+   insurance: three sessions of chain bank a rest day, a rest day stretches the
+   deadline, and they are spent automatically before the chain breaks. Six
+   sessions in, two are banked and ten days away is survivable. Break it and
+   the bank empties with it — the insurance is earned, not given. */
 function chainInfo(){
   const days=[...new Set(sortedSessions().map(s=>s.date))].sort();
   const week=weeklyWindow().length;
-  if(!days.length) return {count:0,best:0,daysLeft:null,deadline:null,alive:false,week,breaks:[]};
   const gap=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/86400000);
-  let run=1,best=1;const breaks=[];
+  if(!days.length) return {count:0,best:0,daysLeft:null,deadline:null,alive:false,week,breaks:[],credits:0,allowed:CHAIN_GAP,saved:0};
+  let run=1,best=1,spent=0,saved=0;const breaks=[];
+  const credits=()=>Math.max(0,Math.min(CREDIT_CAP,Math.floor(run/CREDIT_EVERY)-spent));
   for(let i=1;i<days.length;i++){
-    if(gap(days[i-1],days[i])<=CHAIN_GAP) run++;
-    else {breaks.push(days[i-1]);run=1}
+    const g=gap(days[i-1],days[i]), room=CHAIN_GAP+CREDIT_DAYS*credits();
+    if(g<=CHAIN_GAP) run++;
+    else if(g<=room){ spent+=Math.ceil((g-CHAIN_GAP)/CREDIT_DAYS); saved++; run++; }
+    else { breaks.push(days[i-1]); run=1; spent=0; saved=0; }
     if(run>best)best=run;
   }
-  const last=days[days.length-1], since=gap(last,today()), alive=since<=CHAIN_GAP;
+  const last=days[days.length-1], since=gap(last,today());
+  const allowed=CHAIN_GAP+CREDIT_DAYS*credits(), alive=since<=allowed;
   if(!alive)breaks.push(last);
-  return {count:alive?run:0,best,daysLeft:alive?CHAIN_GAP-since:null,
-          deadline:addDays(last,CHAIN_GAP),alive,week,breaks};
+  /* Every field describing the live chain reads empty once it is dead, so no
+     screen can report a rescue or a balance that belongs to a chain that ended. */
+  return {count:alive?run:0,best,daysLeft:alive?allowed-since:null,
+          deadline:addDays(last,allowed),alive,week,breaks,
+          saved:alive?saved:0,credits:alive?credits():0,allowed};
 }
 /* NEW: week streak — consecutive weeks (ending this week) with WEEK_TARGET+ sessions. */
 /* ============ ADVANCED LAYER (v3) — readiness + training blocks ============ */
@@ -2149,11 +2165,15 @@ function renderTrainingTracker(){const set=new Set(state.sessions.map(s=>s.date)
    from chainInfo(), so the line and the count can never disagree. */
 function renderChainNote(){
   const c=chainInfo();
-  if(!c.count) return c.best
-    ? `<div class="banner"><strong>Chain broken</strong><div>Your best run was ${c.best} session${c.best===1?'':'s'}. Log today and the new one starts at 1.</div></div>`
-    : '';
-  if(c.daysLeft===0) return `<div class="banner bad"><strong>${c.count}-session chain ends today</strong><div>Train today to keep it. ${c.week} of ${WEEK_TARGET} sessions logged this week.</div></div>`;
-  return `<div class="banner warn"><strong>${c.count}-session chain</strong><div>Alive until ${esc(dayName(c.deadline))} — ${c.daysLeft} day${c.daysLeft===1?'':'s'} left. ${c.week} of ${WEEK_TARGET} sessions logged this week.</div></div>`;
+  const bank=c.credits?` ${c.credits} rest day${c.credits===1?'':'s'} banked.`:'';
+  if(!c.count){
+    const done=rotationState().passes;
+    return c.best
+      ? `<div class="banner"><strong>Chain broken</strong><div>Best run ${c.best} session${c.best===1?'':'s'}${done?`, ${done} full rotation${done===1?'':'s'}`:''} — neither of those can be lost. Log today and the next chain starts at 1.</div></div>`
+      : '';
+  }
+  if(c.daysLeft===0) return `<div class="banner bad"><strong>${c.count}-session chain ends today</strong><div>Nothing banked left to spend. ${c.week} of ${WEEK_TARGET} sessions logged this week.</div></div>`;
+  return `<div class="banner warn"><strong>${c.count}-session chain</strong><div>Alive until ${esc(dayName(c.deadline))} — ${c.daysLeft} day${c.daysLeft===1?'':'s'} left.${bank} ${c.week} of ${WEEK_TARGET} sessions logged this week.</div></div>`;
 }
 function renderChainMetrics(){
   const c=chainInfo(),sum=trainingSummary();

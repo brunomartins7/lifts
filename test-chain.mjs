@@ -42,8 +42,8 @@ assert.equal(chainInfo().alive, true);
 
 // the deadline is the last session plus the gap, and it is the same number the line shows
 let c = chainInfo();
-assert.equal(c.deadline, '2026-12-18');
-assert.equal(c.daysLeft, 3);
+assert.equal(c.deadline, '2026-12-21');   // 4 days, plus the 3 a banked rest day buys
+assert.equal(c.daysLeft, 6);   // 1 day since, out of the 7 a 4-session chain has earned
 
 // trained today: the full grace period is back
 set('2026-12-15', ['2026-12-14','2026-12-15']);
@@ -52,9 +52,10 @@ assert.equal(chainInfo().daysLeft, CHAIN_GAP);
 // one day past the gap and it is gone, but the record survives
 set('2026-12-15', ['2026-12-01','2026-12-03','2026-12-05','2026-12-10']);
 c = chainInfo();
-assert.equal(c.count, 0, 'five days since the last session breaks the chain');
+assert.equal(c.count, 0, 'the banked day was spent on the 5-day gap, so the next one kills it');
 assert.equal(c.alive, false);
-assert.equal(c.best, 3, 'the best run is kept to beat');
+assert.equal(c.best, 4, 'the best run is kept to beat');
+assert.equal(c.saved, 0, 'a broken chain reports no rescues: the bank died with it');
 assert.equal(c.daysLeft, null);
 
 // a break mid-history restarts the count rather than ending it forever
@@ -147,3 +148,45 @@ console.log('test-chain: rotation assertions passed');
 assert.ok(!/weekStreak/.test(src), 'the week-streak counter must not come back');
 assert.ok(/WEEK_TARGET/.test(src), 'the weekly target survives as the one place 3 is written');
 console.log('test-chain: one streak concept');
+
+/* ---------------- banked rest days ---------------- */
+/* The fragility class: a streak that one busy week ends for good is one he
+   stops protecting. Consistency now buys insurance, and spends it itself. */
+
+// nothing banked until three sessions are in the chain
+set('2026-12-15', ['2026-12-13','2026-12-15']);
+assert.equal(chainInfo().credits, 0, 'two sessions bank nothing');
+assert.equal(chainInfo().allowed, CHAIN_GAP);
+
+set('2026-12-15', ['2026-12-11','2026-12-13','2026-12-15']);
+assert.equal(chainInfo().credits, 1, 'three sessions bank one rest day');
+assert.equal(chainInfo().allowed, 7);
+
+set('2026-12-15', ['2026-12-05','2026-12-07','2026-12-09','2026-12-11','2026-12-13','2026-12-15']);
+assert.equal(chainInfo().credits, 2, 'six sessions bank two');
+assert.equal(chainInfo().allowed, 10, 'ten days away is survivable once the chain is real');
+
+set('2026-12-15', Array.from({length:14},(_,i)=>`2026-12-${String(2+i).padStart(2,'0')}`));
+assert.equal(chainInfo().credits, 2, 'the bank is capped, so the chain still means something');
+
+// a gap the bank covers is survived, and the bank pays for it
+set('2026-12-15', ['2026-12-01','2026-12-03','2026-12-05','2026-12-12','2026-12-14']);
+c = chainInfo();
+assert.equal(c.count, 5, 'a 7-day gap is covered by the rest day the first three sessions earned');
+assert.equal(c.saved, 1, 'and it is reported as a rescue, not hidden');
+assert.equal(c.credits, 0, 'spent, so the next long gap is not free');
+
+// a gap past the bank still breaks it: the insurance is bounded
+set('2026-12-15', ['2026-12-01','2026-12-03','2026-12-05','2026-12-12']);
+assert.equal(chainInfo().count, 4, 'exactly 7 days is the most one banked rest day can cover...');
+set('2026-12-15', ['2026-12-01','2026-12-03','2026-12-05','2026-12-13']);
+assert.equal(chainInfo().count, 1, '...and the 8th day breaks it, restarting at the last session');
+
+// the deadline the screen and the reminder read is the banked one
+set('2026-12-15', ['2026-12-11','2026-12-13','2026-12-15']);
+assert.equal(chainInfo().deadline, '2026-12-22');
+assert.ok(/const allowed=CHAIN_GAP\+CREDIT_DAYS\*credits\(\)/.test(src),
+  'one expression decides the deadline, the banner and the reminder');
+assert.ok(!/CHAIN_GAP-since/.test(src), 'no screen may still compute the old fixed deadline');
+
+console.log('test-chain: banked rest days');
