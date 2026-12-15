@@ -803,6 +803,15 @@ function beatItAdvice(ex,last,target){
   const which=i>=0?`set ${i+1}`:'the first set you can';
   return `Stay at ${fmtKg(now)} and take ${which} to ${(target.reps||[])[i>=0?i:0]}: ${reps}. Add the plate once every set hits ${ex.max}.`;
 }
+/* The rep range IS the progression rule: every set at the top takes the weight
+   up. It is written in one place so the gym screen and the home preview cannot
+   end up quoting different ceilings. */
+function aimLabel(ex){ return `aim ${ex.min}-${ex.max}` }
+function jumpLabel(ex){
+  if(ex.scoreMode==='reps') return `${ex.max} on every set is the target`;
+  const d=state.session?.draft?.[ex.id], w=Number(d?.weight)||Number(latestEntryFor(ex).weight)||0;
+  return w>0 ? `All sets at ${ex.max} → ${fmtKg(w+Number(ex.inc||2.5))}` : `All sets at ${ex.max} adds a plate`;
+}
 function targetFromLast(ex,last){
   const inc=Number(ex.inc||2.5);
   let weight=representativeLoad(last);
@@ -2163,6 +2172,15 @@ function renderTrainingTracker(){const set=new Set(state.sessions.map(s=>s.date)
 /* The chain, in two pieces: a line at the top of the home screen that says
    what is at stake today, and the numbers beside it. Everything is derived
    from chainInfo(), so the line and the count can never disagree. */
+function sessionCost(dayIndex){
+  const sets=planDay(dayIndex).groups.flatMap(g=>g.exercises).reduce((a,ex)=>a+(Number(ex.sets)||3),0);
+  const mins=sortedSessions().filter(s=>Number(s.dayIndex)===Number(dayIndex)&&Number(s.durationMin)>0)
+    .map(s=>Number(s.durationMin)).sort((a,b)=>a-b);
+  /* His own median once he has trained this day; until then a set is about a
+     minute and a half of rest plus work, and it says it is a guess. */
+  return mins.length?{sets,mins:mins[Math.floor(mins.length/2)],measured:true}
+                    :{sets,mins:Math.round(sets*1.6),measured:false};
+}
 function renderChainNote(){
   const c=chainInfo();
   const bank=c.credits?` ${c.credits} rest day${c.credits===1?'':'s'} banked.`:'';
@@ -2179,7 +2197,7 @@ function renderChainMetrics(){
   const c=chainInfo(),sum=trainingSummary();
   return `<div class="grid3"><div class="metric"><div class="num" style="color:${c.count?'var(--gold2)':'var(--ink2)'}">${c.count}</div><div class="lab">Chain</div></div><div class="metric"><div class="num">${c.week}/${WEEK_TARGET}</div><div class="lab">This week</div></div><div class="metric"><div class="num">${sum.prs}</div><div class="lab">PRs</div></div></div>`;
 }
-function renderTodayTargets(dayIndex){const day=planDay(dayIndex);const cards=day.groups.flatMap(g=>g.exercises).map(ex=>{const last=latestEntryFor(ex),target=targetEntry(ex),impact=targetImpact(ex);return`<div class="row"><div><strong>${esc(ex.name)}</strong><div class="small faint">Last: ${esc(fmtEntry(last))}</div><div class="small muted">Target: ${esc(fmtEntry(target))}</div></div><div class="mono" style="color:var(--gold2)">+${impact}</div></div>`}).join('');return`<div class="card"><div class="eyebrow">Today's target</div><div class="small muted" style="margin-top:7px">Beat these numbers to move the score. Targets come from your latest logged performance.</div>${cards}</div>`}
+function renderTodayTargets(dayIndex){const day=planDay(dayIndex);const cards=day.groups.flatMap(g=>g.exercises).map(ex=>{const last=latestEntryFor(ex),target=targetEntry(ex),impact=targetImpact(ex);return`<div class="row"><div><strong>${esc(ex.name)}</strong><div class="small faint">Last: ${esc(fmtEntry(last))}</div><div class="small muted">Target: ${esc(fmtEntry(target))} · ${esc(aimLabel(ex))}</div><div class="small faint">${esc(jumpLabel(ex))}</div></div><div class="mono" style="color:var(--gold2)">+${impact}</div></div>`}).join('');return`<div class="card"><div class="eyebrow">Today's target</div><div class="small muted" style="margin-top:7px">Beat these numbers to move the score. Targets come from your latest logged performance.</div>${cards}</div>`}
 
 /* Readiness gauge — acute:chronic ratio on a zoned band. */
 function renderReadiness(detail){
@@ -2235,6 +2253,13 @@ function renderPullupGoal(){
   <div class="small muted" style="margin-top:10px">Day B's straight-arm pulldown is the one overhead pulling pattern you can train without a bar. It is the closest thing available; it is not the same as hanging from one.</div>
   <div class="small faint" style="margin-top:7px">These numbers are rules of thumb, not a tested readiness standard — pulldown and pull-up strength correlate at about r = 0.78, which is overlap rather than a threshold. A target counts once you have hit it cleanly in two separate sessions. The first time you find a bar: one strict attempt while fresh, then three sets of three to five foot-assisted reps, or slow negatives if there is nothing to push off.</div></div>`;
 }
+/* Fixed to the bottom of the home screen, above the tabs: on a phone the hero,
+   the banners and the radar pushed the one button he opens the app to press
+   below the fold, so starting a session began with a scroll. */
+function renderStartBar(){
+  const i=state.session?state.session.dayIndex:state.currentDayIndex, d=planDay(i), k=sessionCost(i);
+  return `<div class="finish-bar start-bar"><div class="finish-inner"><button class="finish" data-action="start" data-day="${i}">${state.session?'Resume Day '+esc(d.id):'Start Day '+esc(d.id)+' · '+esc(d.name)}</button><div class="start-sub">${k.sets} SETS · ${k.measured?`${k.mins} MIN IS YOUR USUAL`:`ABOUT ${k.mins} MIN`}</div></div></div>`;
+}
 function renderHome(){
   const p=computeProfile(),b=bestProfile(),sum=trainingSummary(),next=planDay(state.session?state.session.dayIndex:state.currentDayIndex),rot=rotationState();
   const deload=deloadAdvice();
@@ -2243,9 +2268,9 @@ function renderHome(){
   else if(!state.sessions.length){todayBanner=`<div class="today-cta"><strong>Open your ledger</strong><div>Log Day ${next.id} · ${esc(next.name)} to set the baseline every score is measured against.</div></div>`;}
   else{const _m=state.sessions.length>=2?whatIf()[0]:null;todayBanner=`<button class="today-cta" data-action="start" data-day="${state.currentDayIndex}"><strong>Today · Day ${next.id} — ${esc(next.name)}</strong><div>${_m?`Highest-leverage move: ${esc(_m.ex.name)} → ${esc(fmtEntry(_m.t))} for +${_m.delta} OVR.`:'Beat your targets to move the score.'}</div></button>`;}
   const fresh=!state.sessions.length&&!state.session;
-  return `<div class="shell"><div id="toast-slot">${renderToast()}</div>${renderHead('home')}${renderRecoveryBanner()}${renderHealthBanner()}${fresh?'':renderChainNote()}${todayBanner}
+  return `<div class="shell has-start"><div id="toast-slot">${renderToast()}</div>${renderHead('home')}${renderRecoveryBanner()}${renderHealthBanner()}${fresh?'':renderChainNote()}${todayBanner}
   <div class="home-grid"><div class="hg-main">
-  <section class="hero"><div class="eyebrow">Strength ledger</div><div class="level-head"><div><div class="level" style="color:${scoreColor(p.overall)}">${p.overall}</div><div class="sub">100 is your goal standard. The score updates only from logged performance.</div></div><div class="rank" style="color:${scoreColor(p.overall)}">${rank(p.overall)}</div></div>${fresh?renderFirstRun(next):renderRadar(p,b)}<button class="primary" data-action="start" data-day="${state.session?state.session.dayIndex:state.currentDayIndex}">${state.session?'Resume workout':'Start Day '+next.id+' · '+esc(next.name)}</button></section>
+  <section class="hero"><div class="eyebrow">Strength ledger</div><div class="level-head"><div><div class="level" style="color:${scoreColor(p.overall)}">${p.overall}</div><div class="sub">100 is your goal standard. The score updates only from logged performance.</div></div><div class="rank" style="color:${scoreColor(p.overall)}">${rank(p.overall)}</div></div>${fresh?renderFirstRun(next):renderRadar(p,b)}</section>
   ${fresh?'':renderTodayTargets(state.currentDayIndex)}
   </div><div class="hg-side">
   ${deload.map(d=>`<div class="banner warn"><strong>Deload advised</strong><div>${esc(d)}</div></div>`).join('')}
@@ -2268,7 +2293,7 @@ function renderHome(){
     <button class="tool" data-action="prs"><span class="tool-ic">${icon('pr')}</span><strong>PR timeline</strong><span>Every personal record in order, with values.</span></button>
     <button class="tool" data-action="program"><span class="tool-ic">${icon('edit')}</span><strong>Edit program</strong><span>Swap exercises from the bank, change sets, reps and loads.</span></button>
     <button class="tool" data-action="data"><span class="tool-ic">${icon('data')}</span><strong>Data center</strong><span>Cloud sync, snapshots, export, import.</span></button>
-  </div></div>`;
+  </div>${renderStartBar()}</div>`;
 }
 
 function renderRestBar(){
@@ -2459,7 +2484,7 @@ function renderExercise(ex,dayIndex,groupId,baseId=ex.id){
      disclosure so the card ends at the thing you actually came to tap. */
   return `<article class="exercise" id="ex-${esc(ex.id)}">
   <div class="ex-head"><div><div class="ex-name">${esc(ex.name)}${ex.isExtra?'':`<span class="reorder"><button data-action="move-ex-up" data-ex="${esc(baseId)}" aria-label="Move ${esc(ex.name)} earlier"${pos.index<=0?' disabled':''}>&#9650;</button><button data-action="move-ex-down" data-ex="${esc(baseId)}" aria-label="Move ${esc(ex.name)} later"${pos.index>=pos.total-1?' disabled':''}>&#9660;</button></span>`}</div>${warnLine?`<div class="ex-meta">${warnLine}</div>`:''}
-  <div class="lasttime"><span class="lasttime-lab">Beat this</span><span class="lasttime-val${hasHistory?'':' none'}">${hasHistory?esc(fmtEntry(last)):'Nothing logged yet!'}</span><span class="lasttime-when">${hasHistory?esc(lastWhen)+' · ':''}aim ${ex.min}-${ex.max}</span>${hasHistory?`<div class="beatit">${esc(beatItAdvice(ex,last,target))}</div>`:''}</div>
+  <div class="lasttime"><span class="lasttime-lab">Beat this</span><span class="lasttime-val${hasHistory?'':' none'}">${hasHistory?esc(fmtEntry(last)):'Nothing logged yet!'}</span><span class="lasttime-when">${hasHistory?esc(lastWhen)+' · ':''}${esc(aimLabel(ex))}</span>${hasHistory?`<div class="beatit">${esc(beatItAdvice(ex,last,target))}</div>`:''}</div>
   ${nudge?`<div class="nudge ${nudge.tone}"><strong>${esc(nudge.title)}</strong><div>${esc(nudge.text)}</div></div>`:''}</div></div>
   <div class="step-grid ${barbellRelevant(ex)?'':'one'}">
     <div><div class="step-label">${loadLabel(ex)}</div><div class="step-controls"><button class="step-btn" data-action="step" data-ex="${ex.id}" data-kind="weight" data-dir="-1" aria-label="Decrease weight">−</button><input class="step-val num-in" inputmode="decimal" type="number" step="2.5" min="0" max="500" value="${d.weight}" data-num="weight" data-ex="${ex.id}" aria-label="Work weight in KG"><button class="step-btn" data-action="step" data-ex="${ex.id}" data-kind="weight" data-dir="1" aria-label="Increase weight">+</button></div></div>
@@ -2866,6 +2891,12 @@ function render(){
     crashed=true;
     try{app.innerHTML=renderCrash(err)}catch(_){}
   }
+  /* The start bar sits on top of the tab bar, so the tab bar states its own
+     height. A constant here would be wrong on the first phone with a different
+     safe area or text size. */
+  const nv=app.querySelector('.nav');
+  if(nv&&!nv.classList.contains('nav--session'))
+    document.documentElement.style.setProperty('--navh',nv.offsetHeight+'px');
 }
 
 /* ========================== 8. CONTROLLER / BOOT ========================== */

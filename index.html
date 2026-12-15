@@ -44,6 +44,9 @@
 
     .shell{max-width:620px;margin:0 auto;min-height:100vh;padding:10px 16px calc(var(--navh) + 22px + env(safe-area-inset-bottom))}
     .shell.has-finish{padding-bottom:calc(160px + env(safe-area-inset-bottom))}
+    .shell.has-start{padding-bottom:calc(250px + env(safe-area-inset-bottom))}
+    .finish-bar.start-bar{bottom:var(--navh,106px)}
+    .start-sub{text-align:center;margin-top:7px;font-size:11.5px;color:var(--faint);font-family:var(--mono);letter-spacing:.3px}
 
     /* ============ Header (mobile: slim top bar) ============ */
     /* The top inset is the status bar and the notch. In a browser tab it is
@@ -599,6 +602,8 @@
       .report-grade{font-size:104px}
       /* fixed bars respect the sidebar */
       .finish-bar{left:var(--sbw)}
+      .finish-bar.start-bar{bottom:0}
+      .shell.has-start{padding-bottom:150px}
       .finish-inner{max-width:640px}
       .restbar{left:calc(50% + var(--sbw)/2)}
       .toast{left:calc(50% + var(--sbw)/2)}
