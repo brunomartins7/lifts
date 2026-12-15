@@ -386,6 +386,10 @@ function migrate(raw){
   relinkLegacyIds(n);
   applyClipFix(n);
   applyRestFix(n);
+  /* Rebuilt here rather than trusted: this runs on every load, every imported
+     file and every restored snapshot, which are exactly the moments a stored
+     pointer goes stale. */
+  n.currentDayIndex = rotationState(n).next;
   n.sessions = n.sessions.filter(s=>s&&s.entries).map(s=>normalizeSession(s,n));
   n.currentDayIndex = Number.isInteger(n.currentDayIndex)?clamp(n.currentDayIndex,0,n.program.length-1):0;
   if (n.session && n.session.dayIndex==null) n.session=null;
@@ -924,6 +928,28 @@ function weeklyMuscleSets(){
    days a week a failure teaches you to close the app.
    WEEK_TARGET is the one place the weekly session target is written: the
    streak below and every target shown on screen read it from here. */
+/* Which day is next is a fact about what has been logged, not a counter kept
+   alongside it. The old pointer was incremented after each session, so a
+   deleted session, a restored backup or a day logged out of order left it
+   pointing at a day he had just done — and "never repeat a letter" became
+   advice he had to remember instead of something the app knew.
+
+   The rule, whole: the next day is the first one in the rotation he has not
+   done in this pass. Finish all three and the pass closes and starts again.
+   Out of order is fine; it just means the missing letter comes next. */
+function rotationState(st){
+  st=st||state;
+  const n=(st.program||[]).length||3;
+  let done=new Set(), passes=0;
+  for(const sess of (st.sessions||[]).slice().sort((a,b)=>(a.timestamp||0)-(b.timestamp||0))){
+    const i=Number(sess.dayIndex);
+    if(!(i>=0&&i<n)) continue;
+    done.add(i);
+    if(done.size>=n){ passes++; done=new Set(); }
+  }
+  let next=0; for(let i=0;i<n;i++) if(!done.has(i)){ next=i; break; }
+  return {passes,done:[...done],next,total:n,left:n-done.size};
+}
 const CHAIN_GAP = 4;
 const WEEK_TARGET = 3;
 function chainInfo(){
@@ -943,15 +969,6 @@ function chainInfo(){
           deadline:addDays(last,CHAIN_GAP),alive,week,breaks};
 }
 /* NEW: week streak — consecutive weeks (ending this week) with WEEK_TARGET+ sessions. */
-function weekStreak(){
-  const logs=sortedSessions(); if(!logs.length) return 0;
-  const weekOf=ts=>{const d=new Date(ts);const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);d.setHours(0,0,0,0);return d.getTime()};
-  const counts={}; logs.forEach(s=>{const w=weekOf(s.timestamp);counts[w]=(counts[w]||0)+1});
-  let streak=0, w=weekOf(Date.now());
-  if((counts[w]||0)>=WEEK_TARGET){streak=1;w-=7*86400000} else {w-=7*86400000}
-  while((counts[w]||0)>=WEEK_TARGET){streak++;w-=7*86400000}
-  return streak;
-}
 /* ============ ADVANCED LAYER (v3) — readiness + training blocks ============ */
 /* Readiness: acute (7-day) vs chronic (28-day avg weekly) training load, the
    acute:chronic workload ratio used in sports science. Volume is weight×reps;
@@ -1360,7 +1377,7 @@ async function scheduleChainNote(){
   if(!c.alive||c.daysLeft==null) return;
   const secs=(new Date(c.deadline+'T10:00:00').getTime()-Date.now())/1000;
   if(secs<60) return;
-  const next=planDay(state.currentDayIndex);
+  const next=planDay(rotationState().next);
   await Notify.schedule(CHAIN_NOTE,secs,
     `Last day of your ${c.count}-session chain`,
     `Day ${next.id} · ${next.name}. Train today and it survives.`);
@@ -1412,7 +1429,19 @@ function cycleRPE(exId,index){
   d.rpe[index]=seq[(cur+1)%seq.length];
   save();render();
 }
-function startSession(dayIndex){
+function startSession(dayIndex,force){
+  /* Not a block — the rack he needs may be busy. But the rotation is the thing
+     that keeps every muscle on schedule, so skipping a letter is a decision he
+     makes on purpose rather than one he discovers three weeks later. */
+  const rot=rotationState();
+  if(!force && !state.session && rot.next!==dayIndex && (state.sessions||[]).length){
+    const want=planDay(rot.next), got=planDay(dayIndex);
+    confirmBox={title:`Day ${want.id} is next`,
+      text:`${rot.left===1?`Day ${want.id} is the last one left in this rotation.`:`This rotation still needs Day ${want.id}.`} Starting Day ${got.id} instead leaves ${esc(want.name)} undone until the pass comes round again.`,
+      ok:`Start Day ${got.id} anyway`,danger:false,
+      onYes:()=>{confirmBox=null;startSession(dayIndex,true)}};
+    render();return;
+  }
   if(state.session&&state.session.dayIndex!==dayIndex){
     /* completion() deliberately ignores extras so they cannot pad the grade,
        which makes it the wrong question to ask before throwing work away. */
@@ -1678,7 +1707,7 @@ function finishSession(force=false){
   state.sessions.push({id,date,timestamp,meta,updatedAt:timestamp,day:day.id,dayIndex:state.session.dayIndex,durationMin:Math.max(1,Math.round((timestamp-state.session.startedAt)/60000)),note:state.session.note||'',entries,prs,completion:c.pct,grade:comp.grade,overall:null,volume:totalVolumeForSessions([{entries}]),rpe:entriesAvgRPE(entries)||null});
   const overall=computeProfile().overall;
   state.sessions[state.sessions.length-1].overall=overall;
-  state.currentDayIndex=(state.session.dayIndex+1)%state.program.length;
+  state.currentDayIndex=rotationState().next;   // same rule as migrate(), never an increment
   state.lastReport={id,dayId:day.id,grade:comp.grade,overall,delta:overall-before,comp,prs,first:comp.first,completion:c.pct,durationMin:state.sessions[state.sessions.length-1].durationMin,volume:state.sessions[state.sessions.length-1].volume,rpe:state.sessions[state.sessions.length-1].rpe,narrative:comp.first?'Baseline saved. The next matching day will be graded against this workout.':overall>=before?'Workout saved. Your current profile improved or held after this session.':'Workout saved. Some performance dropped, so the current profile adjusted downward.',balance,reason:gradeReason(comp,comp.first,c.pct,balance),feedback:workoutFeedback(state.session.dayIndex,entries,comp,prs)};
   state.session=null;openDay=state.currentDayIndex;view='report';confirmBox=null;
   clearRest(); holdWake(false); snapshot();
@@ -2089,7 +2118,7 @@ function renderHeatmap(){
   for(let n=1;n<=days;n++){const d=new Date(year,monthIndex,n),k=localDateKey(d),sessions=counts[k]||0,isFuture=d>new Date();cells.push(`<span class="cal-day ${sessions?'trained':''} ${sessions>1?'double':''} ${k===today()?'today':''} ${isFuture?'future':''}" title="${k}${sessions?` · ${sessions} session${sessions>1?'s':''}`:' · Rest day'}"><b>${n}</b>${sessions?`<i>${sessions>1?sessions:'✓'}</i>`:''}</span>`)}
   while(cells.length%7)cells.push('<span class="cal-day outside" aria-hidden="true"></span>');
   const label=month.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
-  return `<div class="card calendar-card"><div class="row calendar-title" style="padding-top:0"><div><strong>Training calendar</strong><div class="small faint">Completed workout dates · ${weekStreak()} week streak</div></div><div class="calendar-nav"><button class="cal-nav" data-action="calendar-prev" aria-label="Previous month">‹</button><span>${esc(label)}</span><button class="cal-nav" data-action="calendar-next" aria-label="Next month" ${calendarOffset>=0?'disabled':''}>›</button></div></div><div class="calendar-weekdays">${['M','T','W','T','F','S','S'].map(x=>`<span>${x}</span>`).join('')}</div><div class="training-calendar">${cells.join('')}</div><div class="calendar-key small faint"><span><i class="key-dot trained"></i>Trained</span><button data-action="calendar-current" ${calendarOffset===0?'disabled':''}>Current month</button></div></div>`;
+  return `<div class="card calendar-card"><div class="row calendar-title" style="padding-top:0"><div><strong>Training calendar</strong><div class="small faint">${(()=>{const c=chainInfo();return c.alive&&c.count?`${c.count}-session chain · best ${c.best}`:c.best?`Best chain ${c.best}`:'Completed workout dates'})()}</div></div><div class="calendar-nav"><button class="cal-nav" data-action="calendar-prev" aria-label="Previous month">‹</button><span>${esc(label)}</span><button class="cal-nav" data-action="calendar-next" aria-label="Next month" ${calendarOffset>=0?'disabled':''}>›</button></div></div><div class="calendar-weekdays">${['M','T','W','T','F','S','S'].map(x=>`<span>${x}</span>`).join('')}</div><div class="training-calendar">${cells.join('')}</div><div class="calendar-key small faint"><span><i class="key-dot trained"></i>Trained</span><button data-action="calendar-current" ${calendarOffset===0?'disabled':''}>Current month</button></div></div>`;
 }
 
 /* The old version measured every muscle against a universal 10-20 set band and
@@ -2187,7 +2216,7 @@ function renderPullupGoal(){
   <div class="small faint" style="margin-top:7px">These numbers are rules of thumb, not a tested readiness standard — pulldown and pull-up strength correlate at about r = 0.78, which is overlap rather than a threshold. A target counts once you have hit it cleanly in two separate sessions. The first time you find a bar: one strict attempt while fresh, then three sets of three to five foot-assisted reps, or slow negatives if there is nothing to push off.</div></div>`;
 }
 function renderHome(){
-  const p=computeProfile(),b=bestProfile(),sum=trainingSummary(),next=planDay(state.session?state.session.dayIndex:state.currentDayIndex);
+  const p=computeProfile(),b=bestProfile(),sum=trainingSummary(),next=planDay(state.session?state.session.dayIndex:state.currentDayIndex),rot=rotationState();
   const deload=deloadAdvice();
   let todayBanner='';
   if(state.session){todayBanner=`<button class="today-cta" data-action="workout"><strong>Session in progress · Day ${planDay(state.session.dayIndex).id}</strong><div>Tap to resume logging your sets.</div></button>`;}
@@ -2205,8 +2234,9 @@ function renderHome(){
   ${fresh?'':renderHeatmap()}
   ${fresh?'':renderMuscleVolume()}
   </div></div>
-  <div class="section"><h2>Rotation</h2><span>Next: Day ${next.id}</span></div>
-  <div class="grid3 rot-grid">${state.program.map((d,i)=>`<button class="day ${i===state.currentDayIndex?'active':''}" data-action="start" data-day="${i}"><div class="daytop">DAY ${d.id}</div><div class="dayname">${esc(d.name)}</div><div class="small faint" style="margin-top:4px">${esc(d.focus)}</div></button>`).join('')}</div>
+  <div class="section"><h2>Rotation</h2><span>${fresh?'Day A first':`Pass ${rot.passes+1} · ${rot.done.length} of ${rot.total} done`}</span></div>
+  <div class="grid3 rot-grid">${state.program.map((d,i)=>{const was=rot.done.includes(i),up=i===rot.next;
+    return `<button class="day ${up?'active':''} ${was?'is-done':''}" data-action="start" data-day="${i}"><div class="daytop">DAY ${esc(d.id)}${was?' · DONE':up?' · NEXT':''}</div><div class="dayname">${esc(d.name)}</div><div class="small faint" style="margin-top:4px">${esc(d.focus)}</div></button>`}).join('')}</div>
   <div class="duo">
   <div class="card body"><div><strong>Bodyweight</strong><div class="small faint">${state.bodyLog.length?`Logged ${state.bodyLog.length} times · last ${esc(state.bodyLog[state.bodyLog.length-1].date)}`:'Tap + / − then Log to build a trend.'}</div></div><div class="body-controls"><button class="secondary" data-action="bw" data-dir="-1" aria-label="Decrease bodyweight">−</button><div class="pill">${bodyweight()}KG</div><button class="secondary" data-action="bw" data-dir="1" aria-label="Increase bodyweight">+</button><button class="secondary gold" data-action="bw-log">Log</button></div></div>
   ${state.bodyLog.length>1?`<div class="card">${renderTrendSvgRaw(state.bodyLog.map(x=>({value:x.kg,date:x.date})),null,'KG')}</div>`:''}
@@ -2743,7 +2773,17 @@ function renderData(){
   <div class="card"><div class="row" style="padding-top:0"><div><strong>Danger zone</strong><div class="small faint">Reset is double-confirmed and leaves a pre-reset snapshot.</div></div><button class="secondary danger" data-action="reset">Reset local data</button></div></div></div>`;
 }
 
-function renderReport(){const r=state.lastReport;if(!r){view='home';return renderHome()}const good=['S','A'].includes(r.grade);return`<div class="shell"><div id="toast-slot">${renderToast()}</div>${renderHead('report')}<section class="hero report-hero"><div class="eyebrow">Workout report</div><div class="report-grade ${good?'good':''}">${esc(r.grade)}</div><div class="report-narr">${esc(r.narrative)}</div><div class="report-sub mono">OVR ${r.overall} (${r.delta>=0?'+':''}${r.delta}) · ${r.comp.up}↑ ${r.comp.held}→ ${r.comp.down}↓ · ${r.completion}% · ${r.durationMin} min · ${r.volume||0}KG${r.rpe?` · @${r.rpe} RPE`:''}</div>${r.prs?.length?`<div class="pr"><strong>New PRs:</strong> ${r.prs.slice(0,5).map(p=>`${esc(p.name)} ${esc(p.kind)} ${p.old}→${p.now}`).join(' · ')}</div>`:''}${r.balance&&r.balance.penalty?`<div class="banner warn" style="margin:12px 0"><strong>Unbalanced session</strong><div>${esc(balanceNote(r.balance))}</div></div>`:''}<div class="feedback"><div class="feedback-title">What to improve next time</div><ol class="feedback-list">${r.feedback.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div><button class="primary" data-action="summary">Open summary sheet</button><button class="secondary block" data-action="home">Back home</button></section><div class="section"><h2>Movement deltas</h2><span>Vs ${r.first?'baseline':'last same day'}</span></div><div class="card flat">${r.comp.lines.map(l=>`<div class="row"><div><strong>${esc(l.name)}</strong><div class="small faint">Strength ${Math.round(l.strength*1000)/10}% · Volume ${Math.round(l.vol*1000)/10}%</div></div><div class="mono" style="color:${l.dir==='up'?'var(--series)':l.dir==='down'?'var(--risk)':'var(--muted)'}">${l.index>=0?'+':''}${Math.round(l.index*1000)/10}%</div></div>`).join('')}</div></div>`}
+/* The end of a session is the one moment he is certainly looking, so it is
+   where the next one is named: which day, by when, and what it is worth. Every
+   figure comes from rotationState() and chainInfo(), the same two the home
+   screen and the reminders read. */
+function renderNextUp(){
+  const rot=rotationState(), c=chainInfo(), nx=planDay(rot.next);
+  const closes=rot.left===1?' That closes the rotation.':'';
+  const when=c.alive&&c.deadline?`Any day up to ${esc(dayName(c.deadline))} keeps your ${c.count}-session chain.`:'Train within 4 days to start a chain.';
+  return `<div class="banner warn" style="margin:14px 0"><strong>Next: Day ${esc(nx.id)} · ${esc(nx.name)}</strong><div>${when}${closes}</div></div>`;
+}
+function renderReport(){const r=state.lastReport;if(!r){view='home';return renderHome()}const good=['S','A'].includes(r.grade);return`<div class="shell"><div id="toast-slot">${renderToast()}</div>${renderHead('report')}<section class="hero report-hero"><div class="eyebrow">Workout report</div><div class="report-grade ${good?'good':''}">${esc(r.grade)}</div><div class="report-narr">${esc(r.narrative)}</div><div class="report-sub mono">OVR ${r.overall} (${r.delta>=0?'+':''}${r.delta}) · ${r.comp.up}↑ ${r.comp.held}→ ${r.comp.down}↓ · ${r.completion}% · ${r.durationMin} min · ${r.volume||0}KG${r.rpe?` · @${r.rpe} RPE`:''}</div>${r.prs?.length?`<div class="pr"><strong>New PRs:</strong> ${r.prs.slice(0,5).map(p=>`${esc(p.name)} ${esc(p.kind)} ${p.old}→${p.now}`).join(' · ')}</div>`:''}${r.balance&&r.balance.penalty?`<div class="banner warn" style="margin:12px 0"><strong>Unbalanced session</strong><div>${esc(balanceNote(r.balance))}</div></div>`:''}${renderNextUp()}<div class="feedback"><div class="feedback-title">What to improve next time</div><ol class="feedback-list">${r.feedback.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div><button class="primary" data-action="summary">Open summary sheet</button><button class="secondary block" data-action="home">Back home</button></section><div class="section"><h2>Movement deltas</h2><span>Vs ${r.first?'baseline':'last same day'}</span></div><div class="card flat">${r.comp.lines.map(l=>`<div class="row"><div><strong>${esc(l.name)}</strong><div class="small faint">Strength ${Math.round(l.strength*1000)/10}% · Volume ${Math.round(l.vol*1000)/10}%</div></div><div class="mono" style="color:${l.dir==='up'?'var(--series)':l.dir==='down'?'var(--risk)':'var(--muted)'}">${l.index>=0?'+':''}${Math.round(l.index*1000)/10}%</div></div>`).join('')}</div></div>`}
 
 /* ---- Original 1: Strength Portfolio ---- */
 function renderProgressionModel(ex){

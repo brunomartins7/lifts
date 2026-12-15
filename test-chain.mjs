@@ -70,7 +70,6 @@ assert.equal(chainInfo().count, 2, 'a day is a link; logging twice is not a long
 
 // the weekly target is read from one place
 assert.equal(WEEK_TARGET, 3);
-assert.ok(/counts\[w\]\|\|0\)>=WEEK_TARGET/.test(src), 'weekStreak must read WEEK_TARGET, not its own 3');
 assert.ok(/\$\{c\.week\}\/\$\{WEEK_TARGET\}/.test(src), 'the screen must read WEEK_TARGET, not its own 3');
 
 /* ------- no counter may call a rest day a failure ------- */
@@ -100,3 +99,51 @@ assert.deepEqual(st.program[0].groups[0].exercises.map(e => e.rest), [60, 150, 6
 assert.equal(st.exerciseIndex.a.rest, 60);
 
 console.log('test-chain: all assertions passed');
+
+/* ---------------- the rotation ---------------- */
+/* The class here is a pointer kept beside the thing it describes: the old
+   "next day" was an increment, so deleting a session, restoring a backup or
+   logging out of order left it naming a day he had just finished. */
+const rot = {};
+new Function('ctx', [
+  slice('function rotationState(st){', '\nconst CHAIN_GAP'),
+  'ctx.rotationState=rotationState;'
+].join('\n'))(rot);
+const R = (days) => rot.rotationState({ program:[0,0,0], sessions: days.map((d,i)=>({dayIndex:d,timestamp:i})) });
+
+assert.equal(R([]).next, 0, 'a fresh ledger starts at Day A');
+assert.equal(R([0]).next, 1, 'after A comes B');
+assert.equal(R([0,1]).next, 2);
+assert.deepEqual([R([0,1,2]).next, R([0,1,2]).passes], [0, 1], 'a full pass closes and the next starts at A');
+assert.equal(R([0,2]).next, 1, 'logged out of order, the missing letter is what is next');
+assert.equal(R([0,0,0]).next, 1, 'repeating a day does not advance the rotation');
+assert.equal(R([0,1,2,0,1]).passes, 1);
+assert.equal(R([0,1,2,0,1]).next, 2, 'mid-pass, the undone day is next');
+assert.equal(R([0,1,2,0,1,2]).passes, 2);
+assert.equal(R([0,1,2,2]).left, 2, 'two days still owed after one logged in the new pass');
+
+// the stored pointer is rebuilt from history, never incremented
+assert.ok(/n\.currentDayIndex = rotationState\(n\)\.next/.test(src),
+  'migrate() must rebuild the pointer, so a restore or a delete cannot leave it stale');
+assert.ok(/state\.currentDayIndex=rotationState\(\)\.next;/.test(src),
+  'finishing a session reads the same rule');
+assert.ok(!/currentDayIndex=\(state\.session\.dayIndex\+1\)/.test(src),
+  'no increment may survive anywhere');
+assert.ok(/const next=planDay\(rotationState\(\)\.next\)/.test(src),
+  'the reminder names the day the rotation says, not a stored pointer');
+
+// starting the wrong day is a decision, not an accident
+const start = slice('function startSession(dayIndex,force){', '\n  if(state.session&&state.session.dayIndex!==dayIndex){');
+assert.ok(/rot\.next!==dayIndex/.test(start) && /confirmBox=/.test(start),
+  'starting out of rotation must be confirmed');
+assert.ok(/!force/.test(start) && /startSession\(dayIndex,true\)/.test(start),
+  'and must be possible once confirmed');
+assert.ok(/\(state\.sessions\|\|\[\]\)\.length/.test(start),
+  'the very first session is never second-guessed');
+
+console.log('test-chain: rotation assertions passed');
+
+// one streak concept only: a second rule over the same history read "5 chain · 0 week streak"
+assert.ok(!/weekStreak/.test(src), 'the week-streak counter must not come back');
+assert.ok(/WEEK_TARGET/.test(src), 'the weekly target survives as the one place 3 is written');
+console.log('test-chain: one streak concept');
